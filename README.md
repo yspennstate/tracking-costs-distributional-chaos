@@ -1,29 +1,48 @@
 # The cost of tracking in distributionally chaotic sets
 
-**Yitzchak Shmalo · December 2026**
+How accurately can we copy a sequence if every pair of outputs must
+sometimes agree almost everywhere and sometimes separate almost everywhere?
 
-[Read the preprint](editions/v2/tracking.pdf) · [TeX source](editions/v2/tracking.tex) · [Proof audit](AUDIT.md) · [Checksums](SHA256SUMS)
+Start with two binary inputs, `000000…` and `111111…`. At any time
+when the two copies agree, at least one of them is wrong. Now give
+each input its own fair coin tosses. The set of outcomes on which a
+copy is wrong can move from one time to the next. How small can its
+probability be?
 
-First edition: [PDF](tracking.pdf) · [source](tracking.tex)
+[Read the paper](editions/v2/tracking.pdf) · [LaTeX source](editions/v2/tracking.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25423850)
 
-## What can an orbit copy?
+## Pairs, triples and larger groups
 
-For each input sequence, take a family of output sequences indexed by fair coin tosses. Demand that every pair, triple or larger tuple of distinct outputs agree for almost all of arbitrarily long prefixes and separate for almost all of other prefixes. How fast can the probability of a copying error at time `t` tend to zero, uniformly over inputs?
+Every input and coin sequence must give a distinct output. For every
+group of two through $k$ outputs, the fraction of times with agreement
+must approach one along some growing prefixes. Along other prefixes,
+the fraction of times with separation must approach one. The prefixes
+can depend on the group and window length. Agreement is
+tested at every fixed window length. Separation uses a fixed length
+at which the windows are pairwise distinct.
 
-For a mixing shift of finite type with positive entropy and a nonincreasing error allowance tending to zero, the exact ordinary-time test at order `k` is
+Write $e_t$ for the allowed probability of a wrong symbol at time $t$,
+uniformly over inputs after a common starting time. In a mixing shift
+of finite type with positive entropy, suppose $0 < e_t \le 1$ is
+nonincreasing and tends to zero. When we observe at every time, the
+requirement is possible exactly when
 
-```text
-sum over j >= 0 of e(2^j - 1)^k = infinity.
-```
+$$
+\sum_{j=0}^\infty (e_{2^j-1})^k = \infty.
+$$
 
-For instance an allowance of `(1 + log(t+1))^(-gamma)` works up through order `k` precisely for positive `gamma <= 1/k`. The construction works for every randomizer, including individual outcomes of probability zero.
+For example, choose $e_t = (1 + \log(t+1))^{-2/5}$. At the sampled
+times the summands decay like $j^{-4/5}$ for pairs and $j^{-6/5}$
+for triples. The series diverges for pairs and converges for triples.
+So this allowance works for every pair, while asking for every triple
+is already impossible.
 
 ## Where to look
 
 - Sections 2 and 3 set out the coupling lower bound and the embedding with bounded lookahead.
 - Section 4 allows a budget for missed observations and a lower bound on how many observations must be kept. The existence criterion uses the pointwise minimum. An explicit example shows why the two separate criteria can give the wrong answer.
 - Section 5 and Appendices E and F compute separation lengths by assignments and give exact formulas for circuits sharing a vertex. The formula for arbitrary circuit lengths in a short window includes examples where the upper bound from one vertex is strict.
-- Section 6 addresses several translates of the same point. Its prescribed-distance estimate uses the linked companion preprint in the bibliography.
+- Section 6 addresses several translates of the same point. Its prescribed-distance estimate uses the [companion paper](https://github.com/yspennstate/distinct-windows-prescribed-distances/blob/main/editions/v2/windows.pdf) in the bibliography.
 - Section 7 proves a uniform finite-pattern approximation result and computes the sampled Bowen and packing rates. Those rates can differ even in every relatively open piece of the constructed set.
 
 ## Reproduce the finite checks
@@ -45,8 +64,8 @@ The verifier checks the manifest, runs each program in a fresh process and compa
 | [circuits.py](circuits.py) | Trace formulas, independent counts of closed walks and a strict upper bound |
 | [short.py](short.py) | Cyclic lists of circuit visits and comparisons with optimal assignments |
 
-The finite examples test identities and constructions. The convergence arguments and claims about infinite sequences depend on the proofs in the paper.
+The [proof audit](AUDIT.md) explains the scope of the calculations. The finite examples test identities and constructions. The convergence arguments and claims about infinite sequences depend on the proofs in the paper.
 
 ## Building the PDF
 
-Run `pdflatex -no-shell-escape tracking.tex` three times with an up-to-date LaTeX distribution. The figures are drawn in TikZ. The document has no external image dependencies. The manifest identifies the distributed files. A local PDF build can differ in font data, metadata and timestamps.
+Work in `editions/v2`. Run `pdflatex -no-shell-escape tracking.tex` three times with an up-to-date LaTeX distribution. The figures are drawn in TikZ. The document has no external image dependencies. The [manifest](SHA256SUMS) identifies the distributed files. A local PDF build can differ in font data, metadata and timestamps.
