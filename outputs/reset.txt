@@ -1,0 +1,9 @@
+first graph, lengths 3-17 5 5 7 10 12 17 22 29 39 51 68 90 119 158 209
+second graph, lengths 2-11 5 7 12 22 39 68 119 209 367 644
+two long cycles, m 1 5 7 17 31 65 127 257 511
+two long cycles, m 2 8 12 24 28 48 76 104 172
+two long cycles, m 3 11 17 33 33 39 67 99 105
+two long cycles, m 4 14 22 42 42 42 50 86 126
+two long cycles, m 5 17 27 51 51 51 51 61 105
+two long cycles, m 6 20 32 60 60 60 60 60 72
+{'dictionaries': 217, 'words': 49777, 'matching comparisons': 166}

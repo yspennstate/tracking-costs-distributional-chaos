@@ -1,0 +1,1851 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=1in,right=1in,top=.94in,bottom=.96in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm,booktabs,microtype,longtable}
+\usepackage{tikz}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={The cost of tracking in distributionally chaotic sets},pdfauthor={Yitzchak Shmalo}}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{sea}{HTML}{087872}
+\definecolor{rust}{HTML}{AB4829}
+\definecolor{sky}{HTML}{D9E9F6}
+\definecolor{mist}{HTML}{EDF4F4}
+\definecolor{peach}{HTML}{FBE2D4}
+\definecolor{mint}{HTML}{C6E7E1}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Yitzchak Shmalo}\hfill Tracking in distributionally chaotic sets\enspace\quad}
+\setlength\parskip{1.9pt}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{2em}
+\setlength\abovedisplayskip{7pt}
+\setlength\belowdisplayskip{7pt}
+\linespread{1.025}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\qzero}{q_0}
+\newcommand{\qone}{q_1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\linksec}[1]{\hyperref[#1]{Section~\ref*{#1}}}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\newsec}[1]{\clearpage\section{#1}}
+\newcommand{\subpage}[1]{\clearpage\subsection{#1}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\KK}{\mathcal{K}}
+\newcommand{\BB}{\mathcal{B}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\II}{\mathcal{I}}
+\newcommand{\vv}{d_{\mathrm{TV}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\weak}{\longrightarrow}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\img}[1]{\vspace{4pt}\par\noindent{\small #1}\par}
+\newcommand{\bfit}[1]{\textcolor{navy}{\textbf{#1}}}
+\newcommand{\sep}{\operatorname{sep}}
+\newcommand{\orb}{\operatorname{Orb}}
+\newcommand{\rd}{\overline{\operatorname{dens}}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calU}{\mathcal{U}}
+\newcommand{\cyl}{\operatorname{Cyl}}
+\newcommand{\card}[1]{\#\left\{#1\right\}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\figline}[2]{\par\smallskip\refstepcounter{figure}\label{#1}\noindent
+{\small\textcolor{navy}{\textbf{Figure \thefigure.}}\enspace #2}\par}
+\newcommand{\Qlag}{\mathsf{Q}}
+\newcommand{\Plag}{\mathsf{P}}
+\newcommand{\Fset}{\mathsf{F}}
+\newcommand{\Hhold}{\mathsf{H}}
+\newcommand{\diamD}{\operatorname{diam}}
+\newcommand{\oz}{\{0,1\}}
+\newcommand{\Nzero}{\N_0}
+\newcommand{\ud}[1]{\overline{\mathrm d}(#1)}
+\newcommand{\eto}{\longrightarrow}
+\newcommand{\cardn}[1]{\#\{#1\}}
+\usetikzlibrary{arrows.meta,calc}
+\tikzset{txt/.style={text=navy,font=\small},thinbox/.style={rounded corners=2pt,draw=navy!50,fill=sky,align=center,inner sep=6pt},flow/.style={-{Latex[length=2mm]},draw=navy!85,line width=.75pt}}
+
+\newcommand{\sh}{\sigma}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\words}{\mathcal L}
+\newcommand{\hub}{\mathcal H}
+\newcommand{\fair}{\mathcal C}
+\newcommand{\kg}{\mathcal K}
+\newcommand{\nn}{\mathbb N_0}
+\newcommand{\Xbar}{\widehat X}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\co}{\mathcal O}
+\newcommand{\freq}{\mathrm f}
+\newcommand{\ub}{\overline h}
+\newcommand{\ph}{\varphi}
+\newcommand{\inlineproof}[1]{\par\smallskip\noindent{\small\itshape Proof in Appendix~\ref{#1}.}\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The cost of tracking in\\[3pt]distributionally chaotic sets\par}
+\medskip
+{\large Yitzchak Shmalo\par}
+\smallskip
+{\small The Hebrew University of Jerusalem \quad$\cdot$\quad December 2026\par}
+\end{center}
+
+
+\begin{abstract}
+How accurately can one copy an arbitrary symbolic sequence if every
+tuple of distinct outputs must alternate between agreement and
+separation on sets of upper density one? For a mixing shift of finite
+type and a nonincreasing error bound $e_t\to0$, the exact test at order
+$k$ in ordinary time is divergence of $\sum_j e_{2^j-1}^k$.
+Necessity needs only a coupling with the Parry measure and agreement at scale one.
+Sufficiency gives a Lipschitz embedding with bounded lookahead and
+a bound conditional on every input.
+
+We allow a budget for missed observations and arbitrary subsequences
+subject to a lower counting bound. The price of imposing both
+conditions is determined by their pointwise minimum. We compute
+optimal separation lengths using directed cycles and obtain explicit
+formulas for bouquets of circuits. The constructed sets have zero
+Bowen entropy along the prescribed times and full local complexity
+on arbitrary finite sets of coordinates.
+\end{abstract}
+
+\section{Copying a sequence}\label{intro}
+Give each input sequence $x$ its own copy of the fair coin space.
+For each outcome $z$ produce a sequence $F(x,z)$. All outputs must be
+distinct. At time $t$ at most a fraction $e_t$ of the outcomes may
+give a wrong symbol, for each $x$. Can the image nevertheless be
+distributionally scrambled?
+
+Consider two inputs, one constantly zero and one constantly one, in
+the binary full shift. Whenever their outputs agree, at least one
+input has been copied incorrectly. If the same random outcome is used
+at every time, the exceptional outcomes can move with $t$.
+A typical outcome can be exceptional on an arbitrarily large fraction
+of a long prefix. The issue is whether one can arrange this for
+\emph{every} tuple while the permitted fractions go to zero.
+
+The threshold depends on the number of copies. With
+$e_t=(1+\log(t+1))^{-\gamma}$, $\gamma>0$, all orders from two to $k$
+can be realized exactly when $\gamma\le 1/k$. Agreement alone already
+forces this restriction. It is possible to separate the same tuples
+on other prefixes at the best possible window length in ordinary time.
+
+
+\newsec{Schedules and errors}\label{tests}
+Let $\N=\{1,2,\ldots\}$ and $\nn=\N\cup\{0\}$. Throughout, $X$ is
+a one-sided mixing shift of finite type on a finite alphabet $\calA$
+with topological entropy $h>0$. Write $\sh$ for the shift,
+$\Xbar$ for its two-sided extension and $\LL_L$ for its legal words
+of length $L$. A window of $x$ is the word $x[t,t+L)$ at time $t$.
+Distances on sequence spaces are $\theta^t$ at the first disagreement,
+where $0<\theta<1$, and zero for identical points. Index symbols from zero. Products use the maximum distance. Logarithms are natural unless indicated.
+
+A \emph{clock} $s:\N\to\nn$ is strictly increasing. Ordinary time is
+$s_0(i)=i-1$. A \emph{budget} is a nondecreasing unbounded map
+$b:\nn\to\nn$ with $b(n)\le n$. We say that a condition on times
+passes $(s,b)$ if its failure count $D(N)$ on $s(1),\ldots,s(N)$
+satisfies
+\[
+                  \liminf_{N\to\infty}\frac{D(N)}{b(N)}=0.       \tag{1}
+\]
+Only large $N$ matter. The linear budget $b(N)=N$ asks for success at
+upper density one in the observation indices. Smaller budgets impose a
+stronger condition.
+
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=.65cm,txt]
+\draw[->,navy] (-.6,0)--(22.6,0) node[right] {$t$};
+\foreach \i in {0,...,21}{\draw[navy!60] (\i,-.1)--(\i,.1);}
+\foreach \i/\j in {0/1,2/2,3/3,6/4,11/5,12/6,13/7,16/8,21/9}{
+\draw[sea] (\i,.1)--(\i,.7);
+\node[above,text=navy] at (\i,.72) {$\j$};
+\fill[sea] (\i,.7) circle(2pt);}
+\foreach \i in {2,13}{
+\fill[rust] (\i,.7) circle(2.8pt);
+\draw[rust,thick] (\i-.18,-.5)--(\i+.18,-.2) (\i+.18,-.5)--(\i-.18,-.2);}
+\node[above] at (10.5,1.32){observation index};
+\foreach \i in {0,6,11,16,21}{\node[below] at (\i,-.23){$\i$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig-clock}{The clock observes nine of the first 22 times.
+Failures at times 2 and 13 give $D(9)=2$. With $b(n)=\floor{\sqrt n}$
+the ratio at this endpoint is $2/3$. Unsampled positions are ignored.}
+
+\head{Two kinds of success.}
+For $l\ge2$ points, agreement at scale $r$ means all $l$ length-$r$
+windows coincide. Separation at length $L$ means their length-$L$
+windows are pairwise different. Require (1) for agreement at every
+$r\ge1$ and for separation at one stated length. The successful
+subsequences of endpoints may depend on the tuple, the condition and
+the scale. For a linear budget this is distributional scrambling of
+order $l$ along $s$ in the forward-window convention.
+
+
+\newsec{The tracking theorem}\label{result}
+Fix a nonincreasing sequence $0<e_t\le1$, $e_t\to0$. Put
+$\fair=\{0,1\}^{\nn}$ with fair product probability $\nu$.
+A tracking map must satisfy, for a common $t_0$,
+\[
+  \nu\{z:F(x,z)_t\ne x_t\}\le e_t
+                  \qquad(x\in X,\ t\ge t_0).                    \tag{2}
+\]
+The finite initial allowance lets the image lie in any prescribed
+nonempty open set $U\subset X$.
+
+For the individual test $(s,b)$ form
+\[
+  A_b(t)=\min\{n:b(n)\ge2t\},\qquad
+  T_0=1,\qquad T_{j+1}=A_b(T_j).
+\]
+In particular $T_{j+1}\ge2T_j$. The test at order $k$ costs the series
+\[
+                 \cost_k(s,b)=\sum_{j\ge0}e_{s(T_j)}^{\,k}.     \tag{3}
+\]
+Write $c_X(l)$ for the least $L$ such that $l$ points of $\Xbar$
+have pairwise distinct length-$L$ windows at every common integer time.
+Section~\ref{length} gives its finite computation.
+
+\begin{theorem}\label{main}
+Let $\mathcal I$ be a nonempty countable list of tests and $k\ge2$.
+The following statements are equivalent.
+\begin{enumerate}
+\item $\cost_k(s,b)=\infty$ for every $(s,b)\in\mathcal I$.
+\item For every nonempty open $U$ there is an embedding
+$F:X\times\fair\to U$ satisfying (2). On its image $K$, take
+$l$ distinct points, $2\le l\le k$, and translate them separately
+by any nonnegative powers of $\sh$. This tuple passes every test
+for agreement at all scales and for separation at length $c_X(l)$.
+\item There is a coupling $(X',Y)$ on $X\times X$ with $X'$ distributed according
+to the Parry measure of $X$, $\Prob\{X'_t\ne Y_t\}\le e_t$
+eventually, and $Y$ carried by a Borel set in which every $k$
+distinct points pass every test for agreement at scale one.
+\end{enumerate}
+The embedding may be chosen Lipschitz, with every image point having
+dense forward orbit. The same statement holds for all finite orders
+simultaneously if (3) diverges for each $k\ge2$ and the agreement
+condition in item 3 is required at every order.
+\end{theorem}
+
+The shift of a point here is taken after it has been copied.
+The randomizer is drawn once for the whole output. The proof is in
+Appendices~\ref{lower} and~\ref{upper}.
+
+
+\subpage{Why this series appears}\label{why}
+The implication from a coupling to (3) is probabilistic. Take $k$
+independent copies. Put
+\[
+                    I_j=[\ceil{T_j/2},T_j]\cap\N .
+\]
+When $T_j\le N<T_{j+1}$ the budget $b(N)$ is less than $2T_j$.
+A successful prefix therefore requires nearly complete agreement on
+one whole $I_j$ for infinitely many $j$. No one source can usually
+match an independent output on that block. On every late successful
+block each copy spends a positive fraction of the block in error.
+Independence between copies makes the exponent $k$ unavoidable.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.63cm,y=.7cm]
+\fill[sky] (0,.35) rectangle (5,1.15);
+\fill[mint] (5,.35) rectangle (10,1.15);
+\fill[peach] (10,.35) rectangle (14,1.15);
+\draw[navy] (0,.35) rectangle (14,1.15);
+\draw[navy] (5,.35)--(5,1.15) (10,.35)--(10,1.15);
+\node at (2.5,.75) {earlier};
+\node at (7.5,.75) {$I_j$};
+\node at (12,.75) {tail};
+\draw[->,navy] (0,.08)--(18.2,.08);
+\foreach \x/\s in {0/1,5/{\lceil T_j/2\rceil},10/{T_j},14/N,17/{T_{j+1}}}{
+\draw[navy] (\x,.2)--(\x,-.1);
+\node[below] at (\x,-.1){$\s$};}
+\draw[rust,thick,dashed] (17,.1)--(17,1.42);
+\node[above,text=rust] at (14.5,1.43){$b(N)<2T_j$};
+\end{tikzpicture}
+\end{center}
+\figline{fig-block}{The last threshold already reached by a successful
+prefix gives a block of at least $T_j/2$ observations. The tail can be
+arbitrarily long. The budget up to $N$ is still controlled by $T_j$.}
+
+The construction takes the opposite view. For a fixed $l$-tuple of
+input regions, a long time interval can be spent on a product of
+randomizer cylinders with volume at least a constant times the $l$-th
+power of the terminal error allowance. For a suitable subsequence
+of endpoints these volumes have infinite sum. Because the cylinders
+refine one another by level, finitely many intervals suffice to
+cover \emph{all} randomizer tuples at this stage. Repeating the
+construction for finer regions handles individual points, including
+every outcome of probability zero.
+
+\head{Information needed in advance.}
+There is a constant $q_X$ for which $F(x,z)_t$ uses only symbols
+of $x,z$ through $t+q_X$. In a full shift $q_X=0$ works. The
+construction discards the proposed intervals that would require too
+many coin digits. Their entire discarded volume is summable.
+No regularity of the inverse map is asserted beyond continuity.
+
+
+\newsec{Choosing observations after seeing the tuple}\label{univ}
+Let $g$ be another budget. For an infinite $S\subset\N$ write
+$S(N)=|S\cap[1,N]|$ and let $i_S$ be its increasing enumeration.
+A universal test $(s;b,g)$ asks for the individual test
+$(s\circ i_S,b)$ on every $S$ satisfying
+\[
+                     \liminf_{N\to\infty} S(N)/g(N)>0.          \tag{4}
+\]
+The choice of $S$ can depend on the tuple. The denominator in the
+test at index $N$ of $s$ is $b(S(N))$.
+
+\begin{theorem}\label{minthm}
+Allow any countable list of individual and universal tests in
+Theorem~\ref{main}. A universal test contributes the single criterion
+\[
+                      \cost_k(s,\min\{b,g\})=\infty .           \tag{5}
+\]
+All other conclusions are unchanged.
+\end{theorem}
+
+This is an equivalence of prices for existence. It need not identify
+the successful prefixes of any particular tuple. The proof in
+Appendix~\ref{appmin} uses a set of observations which includes every
+failure and just enough further observations to meet (4). To handle a
+jump of $g$, some observations may be required \emph{before} that
+jump.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=1cm,y=.44cm]
+\draw[->,navy] (-.25,0)--(8.88,0) node[right] {$N$};
+\draw[->,navy] (0,-.2)--(0,5) node[above] {count};
+\foreach \i in {1,...,8} {\draw[navy!25] (\i,0)--(\i,4.25);
+\node[below] at (\i,-.12){$\i$};}
+\foreach \i in {1,...,4} {\node[left] at (0,\i){$\i$};}
+\draw[sea,very thick] (0,0)--(4,0)--(8,4);
+\foreach \i/\j in {0/0,1/0,2/0,3/0,4/0,5/1,6/2,7/3,8/4}{
+\fill[sea](\i,\j) circle(2.6pt);}
+\draw[rust,thick,dashed] (0,0)--(7,0)--(8,4);
+\foreach \i in {0,...,7}{\fill[rust](\i,0) circle(1.5pt);}
+\fill[rust] (8,4) circle(1.6pt);
+\node[above,text=sea] at (4,2.7){least possible count};
+\node[right,text=rust] at (8.04,2.04){target};
+\end{tikzpicture}
+\end{center}
+\figline{fig-advance}{A target equal to zero through 7 and four at 8
+forces at least one observation by 5, two by 6 and three by 7. The
+least count is obtained by looking backwards from the jump.}
+
+For $b(n)=n$ the criterion reduces to $\cost_k(s,g)=\infty$.
+The case $b=g=\mathrm{id}$ includes arbitrary positive lower density
+thinnings. It has the same price as observing the full clock.
+
+
+\subpage{A countable list can cost less}\label{contrast}
+Let $s=s_0$ and $e_t=(1+\log(t+1))^{-\gamma}$. The table gives
+four choices of observation rule and budget. The comparison constants
+in a single specified schedule may depend on that schedule.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Observation rule & Budget & Admissible $\gamma>0$\\
+\midrule
+All calendar times & $n$ & $\gamma\le 1/k$\\
+A countable list with $s(i)=O(i^2)$ & $n$ & $\gamma\le 1/k$\\
+All thinnings satisfying (4) with $g(n)=\floor{\sqrt n}$ &
+$n$ & none\\
+All calendar times & $\floor{\sqrt n}$ & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every individual schedule in the third row has $s(i)=O(i^2)$.
+Consequently \emph{each countable subcollection} can be handled
+when $0<\gamma\le1/k$. No common embedding works for the full family.
+This remains true for an arbitrary coupling as in item 3.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=1.29cm,y=.53cm]
+\foreach \j in {0,...,5}{
+\node at (\j,3.5){$\j$};}
+\node[left] at (-.47,3.5){index $j$};
+\draw[navy!35](-2.45,2.95)--(5.57,2.95);
+\node[left,text=sea] at (-.47,2){linear};
+\node[left,text=rust] at (-.47,.4){square root};
+\foreach \j/\p/\q in {0/0/0,1/1/2,2/2/6,3/3/14,4/4/30,5/5/62}{
+\node[fill=mint,rounded corners=2pt,minimum width=.92cm] at (\j,2){$\p$};
+\node[fill=peach,rounded corners=2pt,minimum width=.92cm] at (\j,.4){$\q$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig-ladder}{Values of $\log_2 T_j$ for the indicated
+budgets. With the square root, a further step doubles the preceding
+entry and adds two. The fifth positive threshold already exceeds
+$10^{18}$.}
+
+For the square root the threshold at
+\[
+         e_t=(1+\log(1+\log(t+1)))^{-\gamma}
+\]
+returns to $\gamma=1/k$. A slower decay can handle every finite order.
+At a linear budget, for example, this same iterated logarithm works
+for every $k$ and every $\gamma>0$. See Appendix~\ref{examples-proof}
+for the calculations.
+
+
+\subpage{Why both counting functions matter}\label{alternate}
+Divergence for $b$ and for $g$ separately does not imply (5).
+The obstruction already occurs for a partition of the positive integers
+into two sets. Use their counting functions as $b$ and $g$.
+
+Give one of the first two positions to each set. Let $N_j=2^{2^j}$
+for $j\ge0$. Assign the interval $(N_j,N_{j+1}]$ entirely to the
+first set if $j$ is even and to the second if $j$ is odd. Both
+functions are unbounded, increase by at most one and satisfy
+$b(n)+g(n)=n$. Take $s=s_0$ and
+\[
+                         e_t^k=\frac{1}{1+\log_2(t+1)}.
+\]
+
+\begin{proposition}\label{altprop}
+For these functions the two separate series in (3) diverge and
+the series for $\min\{b,g\}$ converges. Thus one embedding works
+simultaneously for the two individual budgets. Even agreement at
+scale one is impossible in the universal test with this pair.
+\end{proposition}
+\inlineproof{examples-proof}
+
+\begin{center}
+\begin{tikzpicture}[txt,x=1.04cm,y=.42cm]
+\draw[navy,->] (-.38,0)--(9.46,0) node[right] {$j$};
+\draw[navy,->] (-.38,0)--(-.38,10.9);
+\foreach \i in {1,...,10}{
+\pgfmathsetmacro{\X}{\i-1}
+\pgfmathsetmacro{\Y}{\i}
+\pgfmathtruncatemacro{\p}{int(mod(\i,2))}
+\ifnum\p=0\def\cc{sea}\else\def\cc{rust}\fi
+\fill[\cc!76] (\X-.27,0) rectangle (\X+.27,\Y);
+\node[below] at (\X,-.15){$\i$};
+\draw[navy,thick] (\X-.34,0)--(\X+.34,0);}
+\foreach \j in {0,2,4,6,8,10}{\node[left] at (-.4,\j){$2^{\j}$};}
+\node[anchor=west,text=sea] at (0,9.55){first count};
+\node[anchor=west,text=rust] at (0,8.1){second count};
+\node[anchor=west,text=navy] at (0,6.65){minimum gives one visit};
+\end{tikzpicture}
+\end{center}
+\figline{fig-alt}{Threshold visits to $[N_j,N_{j+1})$ on a
+logarithmic scale. A bar shows the active count, the inactive count
+has zero visits, and the baseline marks one visit by the minimum.
+The first ten positive epochs were computed with integers in
+\texttt{cover.py}. The proof needs only bounds on the numbers of visits.}
+
+
+\newsec{Separation without invariance}\label{length}
+Let $P_X(L)$ denote the largest number of two-sided points of $X$
+whose length-$L$ windows are all different at every common time.
+Thus $c_X(k)=\min\{L:P_X(L)\ge k\}$. Assume that membership in $X$
+is determined by blocks of length $m+1$, $m\ge1$. For $L\ge m$
+form $G_L$ on $\LL_L$ using the legal $(L+1)$-words as arrows
+from prefix to suffix. Loops count as directed cycles of length one.
+
+\begin{theorem}\label{capthm}
+For $L\ge m$, $P_X(L)$ is the maximum number of vertices covered by
+vertex-disjoint directed cycles of $G_L$. Equivalently, maximize the
+weight of a permutation whose allowed pairs are arrows of weight one
+and, wherever a loop is absent, diagonal pairs of weight zero.
+For all $k\ge2$,
+\[
+                        c_X(k)=\frac{\log k}{h}+O_X(1).
+\]
+If a required test includes ordinary time, every set of at least
+$k$ points meeting the separation condition for all its $k$-tuples
+must use $L\ge c_X(k)$.
+\end{theorem}
+\inlineproof{appcap}
+
+\begin{center}
+\begin{tikzpicture}[txt,>={Latex[length=1.8mm]},scale=.94]
+\tikzset{v/.style={draw=navy,circle,fill=mint,font=\small,inner sep=3pt},
+a/.style={->,sea,very thick},other/.style={->,navy!44}}
+\node[v] (a) at (0,0){00};
+\node[v] (b) at (2.1,.87){01};
+\node[v] (c) at (2.1,-.87){10};
+\draw[a] (b) to[bend left=26] (c);
+\draw[a] (c) to[bend left=26] (b);
+\draw[other] (a)--(b); \draw[other] (c)--(a);
+\draw[a] (a) to[loop left] (a);
+\node at (1,-2.01){$L=2,\ P_X(2)=3$};
+\node[v] (d) at (5,0){000};
+\node[v] (e) at (7,.98){001};
+\node[v] (f) at (7,-.98){100};
+\node[v] (g) at (8.87,0){010};
+\node[v,fill=peach] (h) at (11,0){101};
+\draw[other] (d)--(e); \draw[other] (f)--(d);
+\draw[other] (g) to[bend left=25] (h); \draw[other] (h) to[bend left=25] (g);
+\draw[a] (d) to[loop left] (d);
+\draw[a] (e)--(g); \draw[a] (g)--(f); \draw[a] (f)--(e);
+\node at (8,-2.01){$L=3,\ P_X(3)=4$};
+\end{tikzpicture}
+\end{center}
+\figline{fig-gm}{The golden mean shift excludes $11$.
+The highlighted cycles cover all three legal two-letter words.
+Three-letter windows admit only four concurrent paths among five
+legal words. Both $001$ and $101$ can move only to $010$.}
+
+The numerical distinction already appears at $L=3$ in this example.
+In general a finite collection of simultaneous paths need not close
+up individually after $L$ steps. This explains why
+$\#\operatorname{Fix}(\sh^L)$ is in general only a lower bound.
+
+
+\subpage{Closed formulas for a family of graphs}\label{bouquet}
+For this finite calculation let $X$ be the vertex shift of a strongly
+connected zero-one matrix $A$. Here the capacity definitions and cycle calculation still apply
+without mixing.
+A dictionary of length $L$ is a subset of the legal $L$-words.
+For $L\ge2$ call it balanced if each $(L-1)$-word occurs as a prefix
+as often as it occurs as a suffix. A largest balanced dictionary
+has size $P_X(L)$.
+
+\begin{theorem}\label{selector}
+Let $L\ge2$, let $C$ be a zero-one matrix commuting with $A$, and fix a vertex $r$.
+Keep a legal $L$-word with first and last symbols $i,j$ if
+$C_{ji}=1$. If every omitted word ends away from $r$ and has an
+earlier visit to $r$, then
+\[
+                   P_X(L)=\Tr(A^{L-1}C).
+\]
+Take one directed circuit of length $m$ and $q\ge1$ of length $n$,
+where $1\le m\le n$ and $n\ge2$, meeting only at $r$, with no
+other edges. Then $P_X(1)=n$ and for every $L\ge2$,
+\[
+                  P_X(L)=\sum_{i=n-m}^{n-1} \Tr(A^{L-1+i}).            \tag{6}
+\]
+\end{theorem}
+\inlineproof{appreset}
+
+\begin{center}
+\begin{tikzpicture}[txt]
+\tikzset{v/.style={circle,draw=navy,fill=sky,minimum size=5mm,inner sep=1pt},
+edge/.style={-{Latex[length=1.8mm]},line width=.8pt,draw=navy}}
+\node[v,fill=mint] (r) at (0,0){$r$};
+\node[v] (b) at (-2.2,0){$u$};
+\draw[edge] (r) to[bend left=30] (b); \draw[edge] (b) to[bend left=30] (r);
+\node[v] (c) at (1.3,1.28){$v_1$};
+\node[v] (d) at (2.76,.51){$w_1$};
+\node[v] (e) at (1.3,-1.28){$v_2$};
+\node[v] (f) at (2.76,-.51){$w_2$};
+\draw[edge] (r)--(c); \draw[edge] (c)--(d); \draw[edge] (d)--(r);
+\draw[edge] (r)--(e); \draw[edge] (e)--(f); \draw[edge] (f)--(r);
+\node[anchor=west,align=left] at (3.72,0){$m=2,\ n=3,\ q=2$\\[3pt] $C=A+A^2$\\[3pt] $P_X(3)=6+2=8$};
+\end{tikzpicture}
+\end{center}
+\figline{fig-bouquet}{Two triangles and one two-cycle share a vertex.
+There are six based closed walks of length three and two of length
+four. Their sum gives the exact capacity at length three, among
+fourteen legal words.}
+
+For $m=q=1$ and $n=2$ the graph presents the golden mean shift and (6) gives
+the trace at every $L\ge2$. At length one its two-cycle separates
+two paths. Appendix~\ref{twocircuit} treats arbitrary lists of
+circuit lengths in the range $2\le L<2\min_i d_i+2$, with $d_i$ the lengths.
+
+
+\newsec{Forward-invariant sets}\label{inv}
+The orbit of one point can supply several members of a tuple.
+For a finite set $D$ of positive distances, write $a_X(D)$ for
+the least length $L$ for which there exists $w\in\Xbar$ satisfying
+\[
+       w[t,t+L)\ne w[t+d,t+d+L)\quad(t\in\Z,\ d\in D).
+\]
+For $A\subset\nn$ set $\Delta A=\{a-b:a,b\in A,\ a>b\}$. Define
+\[
+                  B_X(l)=\max_{|A|=l}a_X(\Delta A).
+\]
+The distance theorem in \cite{windows} makes this maximum finite.
+It gives $B_X(l)=2h^{-1}\log l+O_X(1)$. Appendix~\ref{appinv}
+records which part of that result is used here.
+
+\begin{theorem}\label{invthm}
+Suppose $X$ has a fixed point. Under the divergence hypotheses of
+Theorems~\ref{main} and~\ref{minthm} we can choose the same $F$ so that
+\[
+                 \bigcup_{a\ge0}\sh^a K
+\]
+is a dense forward-invariant disjoint union of Cantor sets. Every
+$l$ distinct points in this union pass all requested tests for
+agreement at every scale and separation at length $B_X(l)$, for
+the required orders $l$. Tuples using distinct base points of $K$
+retain the lengths $c_X(l)$.
+
+If a requested test includes ordinary time, an infinite forward-invariant
+set passing the agreement tests at order two requires a fixed point in
+$X$. The separation lengths on such a set must be at least $B_X(l)$.
+\end{theorem}
+\inlineproof{appinv}
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.86cm,y=.6cm]
+\foreach \i in {0,...,9}{\draw[navy!55] (\i,0)--(\i,.23); \node[below] at (\i,0){$\i$};}
+\draw[navy] (-.2,.12)--(9.2,.12);
+\foreach \i in {0,1,2,3,6,9}{\fill[sea](\i,.12) circle(3pt);}
+\draw[->,rust,thick] (2,.4) to[bend left=18]
+    node[above,inner sep=1pt] {$4$} (6,.4);
+\draw[->,navy,thick] (1,.4) to[bend left=33]
+    node[above,inner sep=1pt] {$8$} (9,.4);
+\end{tikzpicture}
+\end{center}
+\figline{fig-offset}{The six offsets $0,1,2,3,6,9$ have all
+positive differences from one to nine. Two of the differences are
+marked. If these six translates are separated throughout a long run,
+ten consecutive windows within the run must be distinct.}
+
+
+\newsec{How much information survives}\label{information}
+Let $O$ be a nonempty relatively open subset of $K$.
+For a nonempty finite set $E\subset\nn$, let $\PP_E(Z)$ consist of
+the restrictions to $E$ of points of $Z$. Write $d_H$ for the
+number of coordinates of disagreement on $E$. For real weights $V$
+on $\PP_E(X)$ put
+\[
+                   Z_E(Z,V)=\sum_{u\in\PP_E(Z)}\exp V(u).
+\]
+
+\begin{theorem}\label{pressure}
+For any fixed $C<\infty$, uniformly in $E$ and all $V$ satisfying
+$|V(u)-V(v)|\le C d_H(u,v)$,
+\[
+     0\le \log Z_E(X,V)-\log Z_E(O,V)=o(|E|)\quad(|E|\to\infty).
+                                                               \tag{7}
+\]
+Moreover there is a map $\PP_E(X)\to\PP_E(O)$ moving every
+pattern by $o(|E|)$ in Hamming distance. It couples any input law
+to a law on $\PP_E(O)$ at this same cost.
+\end{theorem}
+\inlineproof{appinfo}
+
+No spacing assumption is needed in (7). At $V=0$
+it says that every open piece of $K$ retains the full exponential
+growth rate of every sequence of finite pattern counts. Additive
+weights with uniformly bounded single-site terms, even when the terms
+change with the site, satisfy the hypothesis.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.64cm,y=.78cm]
+\foreach \y/\s in {2/{source},1/{output}}{\node[left] at (-.3,\y){\s};}
+\foreach \i in {0,...,16}{
+ \foreach \y in {1,2}{\draw[navy!32] (\i,\y-.25) rectangle ++(.77,.5);}}
+\foreach \i/\b in {0/0,2/1,6/1,7/0,10/1,14/0,16/1}{
+ \foreach \y in {1,2}{
+  \fill[sky] (\i,\y-.25) rectangle ++(.77,.5);
+  \node at (\i+.385,\y){$\b$};}}
+\fill[peach] (6,.75) rectangle ++(.77,.5);
+\node[text=rust] at (6.385,1){$0$};
+\draw[->,rust,thick] (6.385,1.71)--(6.385,1.29);
+\node[below] at (8.4,.55){seven selected symbols, one error};
+\end{tikzpicture}
+\end{center}
+\figline{fig-info}{The comparison counts only the coordinates in $E$.
+When $O$ is fixed, the average number of errors divided by $|E|$
+tends to zero uniformly over the positions as the
+number of selected symbols increases.}
+
+The assertion concerns finite coordinate patterns. Scrambling can
+make covers using different observation lengths much cheaper.
+
+
+\subpage{Fixed and variable observation lengths}\label{entropy}
+Fix a clock $s$ and a window length $r\ge1$. Two points belong to the
+same observation cylinder of order $N$ if they agree on
+\[
+                       E_{N,r}=\bigcup_{i=1}^N
+                             [s(i),s(i)+r)\cap\nn .
+\]
+Use cost $e^{-uN}$ for one such cylinder, where $u\ge0$.
+The upper capacity rate of a nonempty set $Z$ at this scale is
+\[
+          \ub_{s,r}(Z)=\limsup_N N^{-1}\log|\PP_{E_{N,r}}(Z)|.
+\]
+For the Bowen rate, take the infimum of the total cost of countable
+covers by observation cylinders of orders $N\ge n$, then take the
+limit as $n\to\infty$. The rate is the infimum of $u$ giving zero.
+For the packing rate first take the supremum of the total cost of
+pairwise disjoint such cylinders centered in $Z$, then let $n$ tend
+to infinity, obtaining $P_{s,r}^u(Z)$. The rate is the infimum of
+$u$ for which
+\[
+        \inf_{Z\subset\bigcup_i Z_i}\sum_i P_{s,r}^u(Z_i)=0
+\]
+over countable covers. The rates are nondecreasing in $r$ by refinement, so we may pass to
+$r\to\infty$ in each. These
+are observation versions of the entropy constructions in \cite{FH}.
+For $s_0$ they agree with the usual symbolic conventions, since
+$E_{N,r}$ is an initial interval of length $N+r-1$.
+
+\begin{corollary}\label{rates}
+For every clock, at each fixed scale the packing and upper capacity
+rates of $O$ both equal $\ub_{s,r}(X)$. For every requested clock,
+including each of the thinnings in a universal test, the Bowen rate of
+$K$ vanishes. In particular when ordinary time is requested, $O$ has
+usual Bowen entropy zero and usual packing and upper capacity
+entropies both equal to $h$.
+\end{corollary}
+\inlineproof{appentropy}
+
+For example on a full shift with $a$ letters the ordinary packing
+rate is $\log a$. If the gaps of $s$ tend to infinity, its rate at
+scale $r$ is $r\log a$, since only finitely many windows overlap.
+The limiting packing rate can thus be infinite while the Bowen rate
+of the very same set on the same requested clock is zero.
+
+\newsec{Related results and proof plan}\label{context}
+Li and Oprocha \cite{LO} study higher-order scrambling and
+distributional chaos on sequences. The order of a tuple and the
+choice of times are both relevant in their setting. Our extra
+constraint specifies what each point is allowed to copy, and how
+frequently it can fail to do so under a probability on the copies.
+In particular the probability bound in (2) holds for \emph{every}
+input, including periodic inputs.
+
+For invariant sets, Fory\'s, Oprocha and Wilczy\'nski
+\cite[Theorem~11]{FOW} use specification together with a fixed point
+and a distal pair. Every shift in our setting has a distal pair by periodic orbits.
+The fixed point becomes necessary when one asks a point
+to agree with its own translates in ordinary time. We use the
+prescribed-distance bound of \cite{windows} for a quantitative
+version of the opposite requirement on those translates.
+
+The two entropy measurements of \cite{FH} distinguish the effects
+of a fixed sampling horizon and of adapting it to the individual
+point. We give direct counting arguments for the versions needed
+here. All the claims about the rates in Section~\ref{information}
+refer to the constructed image and its relatively open subsets.
+
+\begin{center}
+\begin{tikzpicture}[txt,node distance=1cm]
+\node[thinbox] (l) at (0,1.8){independent copies\\Appendix~\ref{lower}};
+\node[thinbox,fill=mint] (u) at (0,0){cylinder cover\\Appendix~\ref{upper}};
+\node[thinbox,fill=mist] (m) at (5.2,1.8){universal test\\Appendix~\ref{appmin}};
+\node[thinbox,fill=mist] (i) at (5.2,0){recurring words\\Appendices~\ref{appcap}--\ref{appinv}};
+\node[thinbox,fill=peach] (h) at (9.57,.9){information\\Appendices~\ref{appinfo}--\ref{appentropy}};
+\draw[flow] (l)--(m);
+\draw[flow] (u)--(m);
+\draw[flow] (u)--(i);
+\draw[flow] (u.south) -- ++(0,-.48) -| (h.south);
+\end{tikzpicture}
+\end{center}
+\figline{fig-plan}{The upper and lower bounds meet in the universal
+test. The cylinder construction also supplies the invariant sets and
+the local complexity estimates.}
+
+The one-step assignment in Appendix~\ref{appcap} and the explicit
+selector in Appendix~\ref{appreset} can be used independently of the
+tracking problem. Their input is a finite directed graph and an
+observation length. No error bound enters either calculation.
+
+\appendix
+\newsec{Necessity from independent copies}\label{lower}
+Use the stationary Parry law $\mu$ on $X$ \cite{Parry}. Let
+$a=|\calA|$. For coordinate sets of cardinality $n$ write
+$d_H$ for the unnormalized Hamming distance, and put
+\[
+             H(p)=-p\log p-(1-p)\log(1-p)
+\]
+with $0\log0=0$. For $0<p<1/2$, a Hamming ball of radius $pn$
+has size at most
+\[
+            \exp\big(n[H(p)+p\log(a-1)]\big).
+\]
+Indeed each binary error mask of weight at most $pn$ has
+Bernoulli-$p$ probability at least $\exp(-nH(p))$, and each error
+has at most $a-1$ possible replacements.
+
+\begin{lemma}\label{ball}
+There are $\delta,\alpha>0$ and $C_0<\infty$ such that on
+\emph{any} $n$ distinct coordinates the $\mu$-probability of any
+Hamming ball of radius $2\delta n$ is at most $C_0 e^{-\alpha n}$.
+\end{lemma}
+\begin{proof}
+Use the mixing one-step presentation on legal $m$-blocks,
+$m$ as in Section~\ref{length}. The state records the current
+symbol first. Its transition matrix is a primitive stochastic
+matrix. The powers converge to a matrix of identical stationary
+rows. At least two different first symbols have positive stationary
+probability because $h>0$ and the stationary law has full support.
+Thus for some $d\ge1$ and $\rho<1$, at every lag at least $d$ the
+chance of any specified symbol, conditional on any starting state,
+is at most $\rho$.
+
+Take every $d$-th member of the ordered coordinate list starting at
+the first. Their gaps are at least $d$. By conditioning successively,
+a prescribed word on the original coordinates has probability at most
+$\rho^{\ceil{n/d}-1}$. Choose $2\delta<1/2$ so that
+$H(2\delta)+2\delta\log(a-1)<-d^{-1}\log\rho$. The ball count gives
+the result.
+\end{proof}
+
+In particular the output $Y$ in item 3 has no atoms. On $[n,2n)$
+the expected number of errors is $o(n)$. By Markov's inequality,
+for any fixed $y$ the event $Y=y$ forces the source into the ball
+of Lemma~\ref{ball} around the corresponding part of $y$ except on
+an event of probability $o(1)$. Thus $\Prob(Y=y)=0$.
+
+\subpage{One large error count in each copy}\label{copies}
+Assume item 3 of Theorem~\ref{main}. Fix $(s,b)$ and draw $k$
+independent copies $(X_i,Y_i)$ of that coupling. Almost surely the
+$Y_i$ are distinct members of the prescribed Borel set. Put
+$J_j=s(I_j)$ and $n_j=|I_j|\ge T_j/2$, using the blocks in
+Section~\ref{why}. Read the subscript $i+1$ cyclically.
+
+For each $i$, $X_i$ is independent of $Y_{i+1}$. Condition on the
+latter and apply Lemma~\ref{ball} to the coordinates $J_j$. Since
+$\sum_j e^{-\alpha n_j}<\infty$, almost surely, for all large $j$
+and all $i$,
+\[
+             d_H(X_i|_{J_j},Y_{i+1}|_{J_j})>2\delta n_j .
+\]
+This first application of Borel--Cantelli needs no independence
+between different blocks.
+
+Choose successful endpoints $N\to\infty$ for the agreement of all
+outputs at scale one, with $D(N)=o(b(N))$. For
+$T_j\le N<T_{j+1}$ one has $D(N)=o(T_j)$ along this sequence.
+The two outputs $Y_i,Y_{i+1}$ thus disagree in fewer than
+$\delta n_j$ positions of $J_j$ for all sufficiently late selected
+endpoints. The triangle inequality gives, infinitely often,
+\[
+       \bigcap_{i=1}^k
+       \big\{d_H(X_i|_{J_j},Y_i|_{J_j})>\delta n_j\big\}.
+\]
+These $k$ events now refer to independent copies. For $j\ge1$,
+$\ceil{T_j/2}\ge T_{j-1}$. Consequently the probability of the
+intersection for each large $j$ is bounded by
+\[
+             \left(\frac{e_{s(T_{j-1})}}{\delta}\right)^k
+\]
+by Markov's inequality and monotonicity. Borel--Cantelli forces
+the sum of these bounds to diverge. This proves item 1.
+
+For item 2 implying item 3, use $\mu\times\nu$ on the domain,
+and take $Y=F(X',z)$. The image is compact, (2) integrates to the
+required bound and we use zero offsets. Both implications hold
+separately for each finite order in the simultaneous formulation.
+
+\newsec{Construction on a product of Cantor spaces}\label{upper}
+Assume item 1 of Theorem~\ref{main}. First describe how to alter
+the output while keeping it a legal sequence. Work on the graph
+of legal $m$-blocks, reading the first symbol of the state at time
+$t$ as the output symbol at $t$. The unaltered path has state
+$x[t,t+m)$ there. Choose $q\ge0$ such that any two states can be
+joined by a path with exactly $q$ intermediate states. Fix one such
+path for every pair. Primitivity supplies $q$. In a full shift use
+$m=1$ and $q=0$.
+
+Choose a cylinder contained in $U$. Start each output with a fixed
+nonempty path spelling its defining prefix, then use $q$ intermediate
+states to join to the original path. The first state of that path
+after the bridge is fixed at its original calendar time. All
+subsequent changes take place in interiors of successive intervals
+$[A,B]$ with disjoint interiors. The two endpoints keep their original
+states. A selected input on that interval is given a prescribed
+legal path on
+\[
+                        [A+q+1,B-q)
+\]
+in integer time, joined to the two endpoints by the fixed bridges.
+An unselected input keeps the original path on this interval. We use only
+intervals with a nonempty prescribed part.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.66cm,y=.74cm]
+\foreach \j in {0,17}{\fill[navy] (\j,0) circle(3.3pt);}
+\draw[thick,navy!40] (0,0)--(17,0);
+\foreach \j in {1,2,15,16}{\fill[rust] (\j,0) circle(3pt);}
+\foreach \j in {3,...,14}{\fill[sea] (\j,0) circle(3pt);}
+\node[below] at (0,-.23){$A$};
+\node[below] at (17,-.23){$B$};
+\node[above] at (1.5,.2){$q$};
+\node[above] at (15.5,.2){$q$};
+\draw[sea,thick] (3,.26) -- (3,.47)--(14,.47)--(14,.26);
+\node[above,text=sea] at (8.5,.48){prescribed states};
+\draw[flow] (15,-.29) to[bend right=33] (16.9,-.29);
+\node[below,text=rust] at (13.5,-.95){read the last endpoint};
+\end{tikzpicture}
+\end{center}
+\figline{fig-bridge}{Two bridge states on each side. The earliest
+state of the right bridge can use the original state at $B$, two
+steps ahead in this example.}
+
+A prescribed path can be taken from any two-sided point, with
+any phase. Such points separate $l$ paths at some length for every
+$l$. Indeed for large $L$ the number of points fixed by $\sh^L$
+grows exponentially by primitivity and positive entropy, and
+different such points differ on every common length-$L$ window.
+
+\subpage{Covering all choices of randomizers}\label{boxes}
+Partition $X\times\fair$ by the first $r$ symbols of $x$ and the
+first $r$ bits of $z$. Fix $p$ distinct nonempty parts, called
+labels, one test $(s,b)$, and one prescribed path for each label
+on each proposed interval. The paths will be specified independently
+of the input within the label. We use $1\le p\le k$ and stage
+number $r\ge2$.
+
+Propose successive intervals
+\[
+ [A,B]=[s(T_j),s(T_{j+r})],\qquad j=j_0,j_0+r,j_0+2r,\ldots,
+\]
+starting after previous work. Take $j_0$ large enough that $A\ge r$,
+all prescribed parts are long enough and
+$d=\ceil{\log_2(p/e_B)}\ge r$ on this tail. One proposed interval
+can select each label on \emph{one} cylinder of depth $d$ of its
+randomizer. Intersect the cylinder with the label. At each time
+in the interval, for every fixed input $x$, the probability of
+selection is at most
+\[
+                     p 2^{-d}\le e_B\le e_t\quad(t\le B).
+\]
+
+The product of these $p$ cylinders is a box of measure $2^{-pd}$
+in $\fair^p$. Their potential volumes sum to infinity. In fact
+$2^{-d}>e_B/(2p)$, and the divergent nonincreasing series for
+order $k$ still diverges on every fixed stride, by grouping its
+terms. Also $e_B^p\ge e_B^k$. For the all-orders version use the
+criterion at $\max(2,p)$. Discard proposed intervals with $d>A$.
+Their total lost volume is at most $\sum_{A\ge r}2^{-pA}$ since
+left endpoints strictly increase.
+
+Use the remaining intervals in order. At each step all boxes
+already chosen are unions of boxes of the current depth, since
+the depths do not decrease. If coverage of $\fair^p$ is incomplete,
+choose any uncovered box at the new depth and assign its components
+to the respective labels. These boxes are disjoint and their total
+volume cannot exceed one. Divergence forces exact coverage in
+finitely many steps. A tuple taken one point from each label is
+therefore selected together at least once. A cylinder incompatible
+with its label selects no one there and causes no problem.
+
+\subpage{Specifying paths and tasks}\label{tasks}
+At stage $r$ take the first $r$ tests of a fixed enumeration
+(or the whole list when shorter). For each test and each ordered
+list of $l$ distinct labels, $2\le l\le\min(k,r)$, take all choices
+of offsets $0\le a_i\le r$. In the all-orders case use $2\le l\le r$.
+Create two tasks for each choice. A task means one finite covering
+procedure from Appendix~\ref{boxes} with its own new intervals.
+
+For agreement choose the same $y\in\Xbar$ for each $y_i$. For
+separation choose $y_1,\ldots,y_l\in\Xbar$ witnessing $c_X(l)$.
+In either case at interior calendar position $u$ of the prescribed
+part for label $i$, specify the state
+\[
+                        y_i[u-a_i,u-a_i+m).
+\]
+Then at position $t+a_i$ the readout is $(y_i)_t$. Thus at time
+$t$ the translated sequences have the required relation whenever
+all the required symbols lie in the prescribed part. Agreement
+uses length $r$. Separation uses length $c_X(l)$.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.71cm,y=.68cm]
+\foreach \y/\p/\h in {2/0/0,1/1/1,0/4/4}{
+\node[left] at (-.4,\y) {$a=\h$};
+\foreach \i in {0,...,12}{\draw[navy!40] (\i,\y-.34) rectangle ++(.95,.68);}
+\foreach \i/\b in {0/1,1/0,2/0,3/1}{
+\pgfmathsetmacro{\x}{2+\p+\i}
+\fill[mint] (\x,\y-.34) rectangle ++(.95,.68);
+\node at (\x+.48,\y) {$\b$};}}
+\foreach \i in {0,2,4,6,8,10,12}{\node[above] at (\i+.48,2.43) {$\i$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig-phase}{Three distinct labels receive a common four-letter
+word at positions $2,3,6$. After the indicated translations it is at
+position 2 in all three outputs.}
+
+For dense orbits, enumerate all nonempty legal words. For each label
+and each of the first $r$ words use a one-label task on the first
+test. Insert the word starting at the first prescribed state, using
+any legal two-sided continuation and choosing intervals long enough.
+Every domain point of that label is selected on some interval of
+the task. There are only finitely many tasks at each stage.
+
+\subpage{Endpoint estimates and regularity}\label{conclusion}
+For one covered tuple consider a successful interval with
+$A=s(T_j)$ and $B=s(T_{j+r})$. The first $T_j$ observations
+may all fail. Of the remaining ones through $T_{j+r}$, discard
+at most $q$ for the left bridge and at most $q+r+W$ at the right
+end, where $W=\max(r,c_X(l))$. Indeed a sample time greater
+than $A+q$ and at most $B-q-r-W$ keeps every translated window
+in the prescribed part. Different observations use distinct times.
+Also
+\[
+           b(T_{j+r})\ge 2T_{j+r-1}\ge 2^r T_j .
+\]
+Thus the ratio of failures to budget at this endpoint is at most
+\[
+                \frac{T_j+2q+r+W}{2^r T_j}.
+\]
+For fixed $l$ this tends to zero as $r\to\infty$. Every fixed finite
+tuple of distinct domain points eventually has distinct labels.
+For every fixed test and offsets both tasks recur at every
+sufficiently large stage. Agreement at increasing lengths gives
+agreement at every fixed length. The inserted words give density
+of each forward orbit.
+
+At times after the initial path and bridge, the estimate in
+Appendix~\ref{boxes} proves (2), including times in bridges.
+Changes are confined to the selected intervals. All construction
+choices are made once for the entire map. The position of an
+interval and the cylinders assigned to it are independent of the
+point later evaluated.
+
+To evaluate a symbol at time $t$, the selection decision needs
+at most $r$ input symbols and $d$ randomizer bits, with
+$r\le d\le A$ on the interval. The unmodified state needs symbols
+through $t+m-1$. An intermediate state at the right bridge uses at
+most the original state $q$ steps ahead. The same bound holds for
+the initial bridge and the left bridge needs only a preceding
+endpoint. Therefore $q_X=q+m-1$ works, and $F$ is Lipschitz with
+constant at most $\theta^{-q_X}$.
+
+Finally two different domain points have separated images even at
+zero offsets. This proves injectivity. A continuous injection from
+a compact space into $X$ is an embedding. Its image is a Cantor set,
+since the domain is compact, metrizable, zero-dimensional and
+without isolated points. This completes Theorem~\ref{main}.
+
+\newsec{The exact reduction for one failure set}\label{appmin}
+Fix $b,g$ and $s$. Let $B\subset\N$ be the failure indices for
+one specified condition, with counting function $B(N)$. For
+$c=2^{-v}$, $v\in\nn$, set
+\[
+     G_c(N)=\max_{M\ge N}\big(\floor{c g(M)}-(M-N)\big),
+              \qquad f_c(N)=b(G_c(N)).
+\]
+The maximum exists since the candidates are integers at most $N$.
+It is nonnegative by taking $M=N$ and starts at zero.
+Splitting off $M=N$ gives the identity
+\[
+             G_c(N)=\max\{\floor{c g(N)},G_c(N+1)-1\}.
+\]
+Since $G_c(N+1)\ge\floor{c g(N)}$, the increments of $G_c$ are
+zero or one. The function is unbounded. Any counting function
+dominating $\floor{c g}$ from some index onward also dominates
+$G_c$ from that index onward by its unit increment bound. Further,
+$2G_{c/2}(N)\le G_c(N)$ by doubling each candidate in the maximum.
+
+\begin{lemma}\label{onefailure}
+The universal requirement on $B$ is equivalent to
+\[
+                   \liminf_N B(N)/f_c(N)=0
+                       \qquad\text{for every such }c.            \tag{8}
+\]
+\end{lemma}
+\begin{proof}
+Suppose (8) holds. For a set $S$ in (4), choose $c$ small enough
+that $S(N)\ge\floor{c g(N)}$ eventually. Then $S(N)\ge G_c(N)$
+eventually. The failures on the first $S(N)$ selected observations
+number at most $B(N)$ and the budget is at least $f_c(N)$. Along
+the successful subsequence $S(N)\to\infty$, giving the desired test.
+
+Conversely, fix $c$ and include all of $B$ in $S$ together with
+the set having count $G_{c/2}$. This $S$ satisfies (4). At the
+indices $N$ corresponding to successful retained prefixes,
+$B(N)=o(b(S(N)))$, hence $B(N)=o(S(N))$. Since
+$S(N)\le B(N)+G_{c/2}(N)$, eventually along that subsequence
+\[
+             S(N)\le 2G_{c/2}(N)\le G_c(N).
+\]
+Monotonicity of $b$ yields (8).
+\end{proof}
+
+\subpage{One series for all the reductions}\label{minproof}
+Put $w=\min\{b,g\}$. Write $A_f^j$ for $j$-fold composition of
+the hitting function $A_f$ in Section~\ref{result}, including the
+identity at $j=0$. Then $T_j=A_f^j(1)$ for budget $f$. Each $A_f$
+is nondecreasing and $A_f(t)\ge2t$.
+
+\head{Necessary direction.}
+Apply Lemma~\ref{onefailure} to each tuple for agreement at scale
+one. Item 3 of Theorem~\ref{main} now supplies the lower bound of
+Appendix~\ref{lower} with $f=f_{1/2}$. In particular
+$\cost_k(s,f)=\infty$. Terms with $M>2N$ in $G_{1/2}(N)$ are
+negative, so $G_{1/2}(N)\le g(2N)$. Consequently
+\[
+      f(N)\le\min\{b(N),g(2N)\}\le w(2N),\qquad
+      A_f^2(t)\ge 2A_f(t)\ge A_w(t).
+\]
+Thus $A_f^{2j}(1)\ge A_w^j(1)$. Pairing each even term of the
+$f$-series with its successor bounds the series by twice the
+$w$-series. This proves (5).
+
+\head{Sufficient direction.}
+Take $c=2^{-v}$ and $M=A_w(t)$. For $n=A_w^{v+2}(t)$ we have
+\[
+             g(n)\ge 2 A_w^{v+1}(t)\ge 2^{v+1}M .
+\]
+Then $G_c(n)\ge M$ and $f_c(n)\ge b(M)\ge2t$. Therefore
+$A_{f_c}(t)\le A_w^{v+2}(t)$. Iterating shows
+\[
+    \cost_k(s,f_c)\ \ge\ \sum_{j\ge0}
+                            e_{s(A_w^{(v+2)j}(1))}^k=\infty
+\]
+by grouping the nonincreasing terms whenever (5) holds.
+
+Replace each universal test by all these countably many individual
+tests. Theorem~\ref{main} gives the embedding, and
+Lemma~\ref{onefailure} returns the universal property for each
+tuple, scale and condition. The same reasoning gives the
+all-orders result. This proves Theorem~\ref{minthm}.
+
+The minimum in (5) governs existence. For instance take
+$b(n)=g(n)=\floor{\sqrt n}$ and $B$ the perfect
+cubes. Then $B(N)=o(\sqrt N)$. Retaining all squares and cubes
+gives $S(N)\sim\sqrt N$, with $B(N)/b(S(N))\to\infty$.
+
+\newsec{Examples and the complementary counts}\label{examples-proof}
+Under a linear budget $T_j=2^j$. For a polynomially bounded
+clock $s$ we have $s(i)\ge i-1$, so $1+\log(s(T_j)+1)$ is
+comparable to $1+j$. For the first two rows in Section~\ref{contrast}
+the series has the convergence behavior of $\sum_{j\ge1}j^{-k\gamma}$.
+For the third row each admissible set has $S(N)\ge c\sqrt N$
+eventually for some $c>0$, giving $i_S(i)=O(i^2)$ individually.
+The universal requirement uses $w(n)=\floor{\sqrt n}$, the same
+budget as in the last row. Now
+\[
+          T_{j+1}=4T_j^2,\qquad \log_2 T_j=2(2^j-1).
+\]
+The single logarithm gives a convergent geometric comparison for
+every $\gamma>0$. The iterated logarithm gives instead the same
+$p$-series test in $j$ as the first row. With linear budget
+and ordinary time the iterated logarithm charges only a power
+of $1+\log(1+j)$ in the denominator, giving divergence for all
+positive exponents.
+
+\begin{proof}[Proof of Proposition~\ref{altprop}]
+Write $w=\min\{b,g\}$. Throughout $[N_j,N_{j+1})$ the inactive
+count is at most $N_j$. Thus if $T\ge N_j$, then $A_w(T)\ge
+N_{j+1}$, by monotonicity and $2T>N_j$. At most one threshold
+in the interval contributes, and its term is at most $2^{-j}$.
+This gives convergence.
+
+Let $f$ be one of the two counts and take a sufficiently large
+epoch $j$ in which it is active. Let $T$ be its first threshold
+at least $N_j$. The preceding threshold is less than $N_j$.
+As $f(3N_j)\ge2N_j$, this gives $T\le3N_j$. For any subsequent
+threshold $V$ in this epoch with $3V<N_{j+1}$, we have
+$f(3V)\ge 3V-N_j\ge2V$ and $A_f(V)\le3V$. The same holds for $T$.
+Thus at least
+$\floor{\log(N_{j+1}/N_j)/\log3}-1$ thresholds belong to the
+epoch. This is bounded below by a positive constant times $2^j$.
+Each term costs at least $1/(1+2^{j+1})$. Infinitely many disjoint
+active epochs give divergence for each count.
+\end{proof}
+
+\newsec{A finite calculation for separation}\label{appcap}
+For $L\ge m$, bi-infinite paths of $G_L$ read precisely the
+sequences in $\Xbar$. A collection of disjoint directed cycles
+gives one path for each covered vertex, by moving simultaneously
+around the cycles. These paths remain distinct at every time.
+
+Conversely take $k$ paths with distinct vertices at each time.
+The tuple of vertices repeats since the graph is finite. Repeat
+the segment between two occurrences of the same tuple, with
+period $d\ge1$. For vertices $u,v$, let $p_{uv}$ be the total
+number of traversals of $u\to v$ by these $k$ periodic paths
+over one period, divided by $d$. Put $\alpha_u=\sum_v p_{uv}$.
+We have
+\[
+           \sum_v p_{vu}=\alpha_u\le1,\qquad
+                           \sum_u\alpha_u=k.
+\]
+Add $1-\alpha_u$ at each diagonal position. All row and column
+sums are now one. With the weights of Theorem~\ref{capthm}
+the resulting matrix earns at least $k$, since every traversal
+was along a legal arrow.
+
+\head{Rounding without loss.}
+Make a bipartite graph of rows and columns with an edge for
+each entry strictly between zero and one. Every nonisolated
+vertex has degree at least two by the integral sums. A nonempty
+such graph contains an even cycle. Perturb the entries around it
+with alternating signs, choosing the direction of nondecreasing
+weight and the largest step keeping all entries in $[0,1]$.
+The margins remain one and the number of fractional entries
+decreases. After finitely many steps there is a permutation of
+weight at least $k$. Drop the diagonal entries of weight zero.
+The remaining cycles cover precisely as many vertices as the weight.
+This proves the two formulas.
+
+For $L<m$ and $k\le|\LL_L|$, instead take the finite graph of
+ordered $k$-tuples of legal $m$-words having distinct initial
+$L$-words, with simultaneous legal transitions. A cycle is
+necessary by repetition and sufficient by periodic extension.
+This decides $P_X(L)$ at every length.
+
+The number of distinct points of period dividing $L$ is the trace
+of the $L$-th power of the primitive $m$-block matrix. The lower
+bound by this trace and the upper bound by $|\LL_L|$ are both
+comparable to $e^{hL}$ for large $L$ by Perron--Frobenius theory.
+Inverting these estimates gives the stated asymptotic for $c_X$.
+
+\subpage{Passing to all times and using dictionaries}\label{dict}
+We record the compactness argument behind sharpness. Suppose
+a condition on finite windows passes an ordinary-time test.
+There are arbitrarily large $N$ with $o(N)$ failures since
+$b(N)\le N$. A bounded length of all successful runs would force
+a positive lower density of failures. Thus one can center the
+tuple on longer and longer successful runs. A diagonal subsequence
+of the centered words defines a two-sided tuple in $\Xbar$, since
+every finite subword is legal. The condition holds at every
+integer time there. Applied to separation, this proves the final
+assertion of Theorem~\ref{capthm}. Relations between translates
+of a single point are preserved in this procedure.
+
+\head{Balanced dictionaries.}
+For a vertex shift and $L\ge2$, the vertices of $G_L$ are also
+edges of $G_{L-1}$. Adjacent vertices in $G_L$ correspond to
+consecutive edges, with no further restrictions. Any collection of
+vertex-disjoint cycles in $G_L$ thus selects a balanced dictionary.
+Conversely in a balanced dictionary, at each $(L-1)$-word pair
+the incoming selected edges bijectively with the outgoing selected
+edges. This gives a successor permutation of the selected words,
+hence a union of vertex-disjoint cycles in $G_L$.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=1.17cm,y=.71cm]
+\foreach \x/\y/\w in {0/2/001,0/0/101,8/2/010,8/0/011}{
+\node[thinbox] (w\w) at (\x,\y){$\w$};}
+\node[thinbox,fill=mint] (v) at (4,1){$01$};
+\draw[flow] (w001)--(v);
+\draw[flow] (w101)--(v);
+\draw[flow] (v)--(w010);
+\draw[flow] (v)--(w011);
+\draw[flow,sea] (w001.north) to[bend left=13] (w010.north);
+\draw[flow,sea] (w101.south) to[bend right=13] (w011.south);
+\end{tikzpicture}
+\end{center}
+\figline{fig-balance}{One local pairing in the full binary shift.
+The two incoming words end in $01$ and the outgoing ones start
+with $01$. Each curved arrow is one edge in the graph of
+three-letter words.}
+
+If all indegrees and outdegrees of the original graph equal a
+common number, the whole dictionary is balanced. In particular
+on the full $a$-shift one has $P_X(L)=a^L$ at every length, with
+length one handled by loops.
+
+\newsec{A selector and a matching upper bound}\label{appreset}
+We prove Theorem~\ref{selector} for $L\ge2$. Write $i,j$ for
+the first and last symbols of an $(L-1)$-word $u$. Its number
+of selected incoming edges is
+$\sum_a C_{ja} A_{ai}=(CA)_{ji}$, and the number of selected
+outgoing edges is $\sum_b A_{jb} C_{bi}=(AC)_{ji}$. They are
+equal by hypothesis. The selected dictionary is balanced and has
+size $\sum_{i,j}(A^{L-1})_{ij} C_{ji}=\Tr(A^{L-1}C)$.
+
+For a word $u$ of length $L-1$ let $\ph(u)$ be the length of its
+longest suffix avoiding $r$, possibly zero. Give the word $w$ of
+length $L$, with prefix $u$ and suffix $v$ of length $L-1$, weight
+\[
+                           1+\ph(u)-\ph(v).
+\]
+This is nonnegative because appending one symbol increases the
+trailing length by at most one. On every balanced dictionary the
+weights sum to the cardinality, by cancellation at each vertex.
+If an omitted word ends away from $r$ and has an earlier visit to
+$r$, then $\ph(v)=\ph(u)+1$. Thus the total weight of \emph{all}
+words equals that of the selected dictionary. No balanced
+dictionary can be larger.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.95cm,y=.73cm]
+\foreach \y/\w in {2/{0},1/{3},0/{1}}{
+\foreach \x in {0,...,4}{\draw[navy!35] (\x,\y-.37) rectangle ++(.96,.74);}
+\node at (7.1,\y){weight $\w$};}
+\foreach \x/\y/\a in {0/2/a,1/2/r,2/2/b,3/2/c,4/2/d,
+0/1/a,1/1/r,2/1/b,3/1/c,4/1/r,
+0/0/a,1/0/b,2/0/c,3/0/d,4/0/e}{
+\def\b{r}\ifx\a\b\fill[mint] (\x,\y-.36) rectangle ++(.96,.72);\fi
+\node at (\x+.48,\y){$\a$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig-reset}{Weights of words of length five.
+The first advances the trailing length from two to three. The
+second ends at $r$ and brings the length from two to zero.
+The last avoids $r$ altogether.}
+
+Without a selector, summing the weights still gives an upper bound.
+Only words ending at $r$ and words missing $r$ altogether can
+have positive weight. These two classes give a direct bound using
+return times to a single vertex.
+
+\subpage{Circuits sharing a single vertex}\label{circuits}
+Distinguish the circuit of length $m$ in (6). Each other circuit
+has length $n\ge m$. The graph is strongly connected and is mixing
+exactly when $\gcd(m,n)=1$. The cycle and dictionary arguments
+still apply without mixing. Put
+\[
+                        C=\sum_{i=n-m}^{n-1} A^i.
+\]
+It commutes with $A$. For a fixed pair of endpoints it counts
+walks of length in $[n-m,n-1]$, including the trivial walk if
+$m=n$.
+
+A walk meeting $r$ consists of the forced segment to the first
+visit, some complete circuits, then the forced segment from the
+last visit to the terminal point. Only the distinguished circuit
+can be complete, since the length is less than $n$. Thus the
+possible lengths differ by multiples of $m$, with at most one
+in this interval of $m$ consecutive integers. Each length gives
+at most one walk.
+
+A walk avoiding $r$ follows a single circuit and is unique, possibly
+of length zero. If the same endpoints also permit a walk through
+$r$, the latter must traverse at least one extra full turn around
+the circuit of the endpoints relative to the direct segment.
+The lengths differ by at least $m$. This proves that $C$ is binary.
+
+From $r$ one reaches every endpoint by a direct path of length
+$d\in[0,n-1]$. If needed, precede it by enough distinguished
+circuits to put its length in $[n-m,n-1]$. Row $r$ of $C$ is full.
+For a word of length $L\ge2$ missing $r$, the return along its
+own circuit from its last to first vertex passes through $r$
+and has length at most $n-1$, since the word uses at least one
+edge. Insert distinguished circuits there if necessary to put
+the return in the same interval. Thus every word missing $r$
+is selected. All omitted words end away from $r$ and visit $r$
+earlier. Theorem~\ref{selector} gives (6). At length one all
+cycles meet at $r$, with longest length $n$.
+
+\head{Example.}
+For one triangle and two circuits of length seven, use
+$C=A^4+A^5+A^6$. The direct return of length two from a word
+on a triangle can be lengthened to five by one additional turn
+around that triangle. No path visiting $r$ can choose either of
+the complete seven-circuits within the allowed interval.
+
+\subpage{Arbitrary lists at short window lengths}\label{twocircuit}
+Take any list of circuit lengths $d_1,\ldots,d_D$, with at most
+one loop, meeting only at $r$ and having no other arrows.
+Write $m_*=\min_i d_i$. Let $L=u+2$ with $0\le u<2m_*$ and set
+\[
+         I=\{i:d_i\le u\},\quad J=\{i:d_i>u\},\quad
+         M=\max(\{d_i:i\in I\}\cup\{0\}).
+\]
+\begin{proposition}\label{shortcircuit}
+In this range the exact separation capacity is
+\[
+                  P_X(L)= |I|\sum_{i\in I}d_i+
+                           \sum_{j\in J}d_j+|J|M.               \tag{9}
+\]
+\end{proposition}
+\begin{proof}
+A balanced dictionary can be read as a collection of cyclic
+walks with all length-$L$ windows distinct across all positions.
+Cut their itineraries at visits to $r$ into lists of circuit
+traversals. Each occurrence contributes its length to the total.
+
+Every $j\in J$ can occur at most once, since the $L$-window
+starting at its departure from $r$ is already determined by $j$.
+For $i\in I$ that window identifies the following circuit as
+well, by its first edge. The ordered pair determines the window
+since $d_i+d_j>u$ for every pair. Thus a pair from $I\times I$
+can occur at most once, contributing $d_i$ for its first entry.
+There are at most $|J|$ visits from $I$ to $J$, each contributing
+at most $M$. This proves the upper bound.
+
+Use every ordered pair in $I\times I$ once by taking single
+circuits for the diagonal and cyclic lists $(i,i')$ for the two
+orientations of each unordered pair. When $I\ne\varnothing$, for
+each $j\in J$ take a cyclic list $(i_*,j)$ with
+$d_{i_*}=M$, using the same $i_*$ throughout. When $I$ is empty
+take every circuit once. Windows starting at $r$ distinguish
+all the indicated occurrences. Windows starting inside a circuit
+identify the circuit and position by the initial vertex. On a
+repeated circuit from $I$ they also see the next first edge.
+Thus all windows are distinct and the upper bound is attained.
+\end{proof}
+
+Two circuits of length two and one of length three give
+$P_X(4)=2\cdot4+3+2=13$. The sum of the trailing-length weights
+in Appendix~\ref{appreset} is 15, so that upper bound can be strict.
+
+\newsec{Several translates of one point}\label{appinv}
+We prove Theorem~\ref{invthm}. For universal tests, first make
+the replacement by individual tests from Appendix~\ref{appmin}.
+Lemma~\ref{onefailure} applies to the resulting tuples as well. First,
+\cite[Prescribed distances theorem]{windows} gives
+\[
+            a_X(D)\le h^{-1}\log|D|+O_X(1)
+\]
+for every finite nonempty $D$, with a bound independent of its
+largest element. There are at most $l(l-1)/2$ distances in
+$\Delta A$. This proves finiteness of the integer maximum and
+the upper estimate for $B_X(l)$.
+
+For the reverse estimate put $u=\floor{l/2}$ and $v=l-u$.
+The $l$ offsets
+\[
+               0,1,\ldots,u-1,\quad u,2u,\ldots,vu
+\]
+have all differences from 1 to $uv$. A witnessing path has
+$uv+1$ distinct consecutive length-$L$ windows. The bound
+$|\LL_L|\le C_X e^{hL}$ gives
+$B_X(l)\ge 2h^{-1}\log l-O_X(1)$. In particular $c_X(l)\le B_X(l)$,
+as is also immediate by taking the $l$ translates of a witness.
+
+\head{What invariance forces.}
+Let an infinite forward-invariant set satisfy the stated agreement
+and separation tests in ordinary time. Two distinct periodic points
+cannot belong to the set. Their pair is periodic, and agreement
+at every length on some iterate would force them identical.
+If all points were eventually periodic, there would be only one
+periodic point and every pair would eventually coincide,
+contradicting separation. So take a point $x$ with infinite orbit.
+
+For the pair $x,\sh x$, arbitrarily long windows agree at
+some common time. Thus there are constant runs of unbounded
+length over a finite alphabet. Some symbol supplies runs of
+unbounded length and gives a fixed point by closedness. For any
+$l$-set $A$ the corresponding translates of $x$ are distinct.
+If they pass the separation test at length $L$, center on
+arbitrarily long successful runs as in Appendix~\ref{dict}.
+The resulting two-sided point witnesses every distance in
+$\Delta A$ at every time, since one can shift the time origin
+by any fixed integer. Hence $L\ge B_X(l)$.
+
+For this last step ordinary time is important. A sparse clock
+can miss all the positions at which a window conflict occurs.
+
+\subpage{An additional task for each repetition pattern}\label{repeat}
+Keep all the tasks in Appendix~\ref{tasks}. Add tasks with $l$
+entries on $p<l$ distinct labels and offsets $a_1,\ldots,a_l$
+in $[0,r]$, with no repetition of an identical label-offset pair.
+Enumerate the used labels by $j=0,\ldots,p-1$ and write $j(i)$ for
+the label at entry $i$. For agreement put the same fixed point
+on all $p$ prescribed parts.
+
+For separation take $H=r+1$ and form the set of $l$ distinct integers
+\[
+                     A=\{j(i)H+a_i:1\le i\le l\}.
+\]
+Choose $y\in\Xbar$ witnessing $a_X(\Delta A)$. The inserted path
+for label $j$ at position $u$ is the state of $y$ at $u+jH$.
+Thus at translated position $t+a_i$ one reads $y$ at
+$t+j(i)H+a_i$. All $l$ windows of length $B_X(l)$ are distinct
+whenever they are in the prescribed parts. Only $p$ selection
+cylinders are needed. The proof of Appendix~\ref{conclusion}
+applies verbatim with $W=\max(r,B_X(l))$.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.78cm,y=.68cm]
+\foreach \i in {0,...,14}{
+\draw[navy!45] (\i,-.13)--(\i,.13);
+\node[below] at (\i,-.15){$\i$};}
+\draw[navy] (-.1,0)--(14.1,0);
+\foreach \i in {1,4}{\fill[sea] (\i,0) circle(3.1pt);}
+\foreach \i in {5,8,9}{\fill[rust] (\i,0) circle(3.1pt);}
+\fill[navy] (12,0) circle(3.1pt);
+\foreach \i/\j/\k in {0/4/0,5/9/1,10/14/2}{
+\draw[navy] (\i,.48)--(\i,.66)--(\j,.66)--(\j,.48);
+\node[above] at ({(\i+\j)/2},.74){label $\k$};}
+\end{tikzpicture}
+\end{center}
+\figline{fig-shift}{With $r=4$ the three lists of offsets
+$\{1,4\},\{0,3,4\},\{2\}$ become six different positions of
+a single path. Each label still receives only one prescribed word.}
+
+Any two distinct pairs consisting of a domain point and an offset
+separate under the construction. Hence each $\sh^a$ is injective
+on $K$ and the images are disjoint. They are compact Cantor sets.
+Their union is dense by the inserted words and is forward-invariant.
+Every tuple is covered by the tasks for its eventual pattern of
+distinct labels, completing the proof.
+
+\newsec{Uniform approximation of patterns}\label{appinfo}
+To prove Theorem~\ref{pressure}, take a nonempty product cylinder
+$P\times Q$ in $F^{-1}O$, where $P$ is an input cylinder and $Q$
+a coin cylinder of probability $\tau>0$. There is an integer $M$
+such that every $x$ has a replacement $x'\in P$ agreeing with it
+on $[M,\infty)$. Indeed extend the prefix defining $P$ to a fixed
+path of states and join it to the state of $x$ at a fixed later
+time, as in Appendix~\ref{upper}. Increase $M$ if necessary so
+that (2) holds from time $M$.
+
+Let $n=|E|$. For each pattern $u\in\PP_E(X)$ choose an extension
+$x$, then $x'$ as above. Draw $z$ conditional on $Q$. The expected
+distance from $u$ of the restriction of $F(x',z)\in O$ is at most
+\[
+       M+\tau^{-1}\sum_{\substack{t\in E\\t\ge M}}e_t
+          \ \le\ M+\tau^{-1}\sum_{t=0}^{n-1}e_t=:R_n=o(n).
+\]
+The first inequality uses (2) separately for each time and
+conditioning costs at most a factor $\tau^{-1}$. The second
+uses monotonicity. Some output restriction has distance at most
+$R_n$. Choose one such pattern $f_E(u)$ for each $u$. This proves
+the deterministic assertion and the coupling follows by applying
+$f_E$ to the first random pattern.
+
+Every fiber of $f_E$ lies in a Hamming ball about its image.
+Set $p_n=R_n/n$ and take $n$ large so that $p_n<1/2$.
+With the ball count of Appendix~\ref{lower} we have
+\[
+ \begin{aligned}
+  Z_E(X,V)
+   &\le e^{C R_n}\sum_{w\in\PP_E(O)}|f_E^{-1}(w)| e^{V(w)}\\
+   &\le e^{C R_n+nH(p_n)+R_n\log(a-1)} Z_E(O,V).
+ \end{aligned}
+\]
+The exponent is $o(n)$ independently of the choice of $E$ and
+of the weights at the stated Lipschitz constant. Inclusion
+$O\subset X$ proves the other inequality in (7).
+
+No choice of a single infinite representative working for every
+$E$ is needed. The construction permits a different coin outcome
+for each requested finite pattern.
+
+\newsec{Covers at fixed and variable horizons}\label{appentropy}
+Fix $s,r$ and put $H_*=\ub_{s,r}(X)$. Since
+$N\le|E_{N,r}|\le rN$, equation (7) with zero weights gives
+$\ub_{s,r}(O)=H_*$ for every nonempty relatively open $O$ in $K$.
+
+For $u>H_*$, choose $u'$ strictly between these numbers.
+All sufficiently large orders $N$ have at most $\exp(u'N)$
+observation cylinders. Even taking all orders $N\ge n$, their
+cost is at most $\sum_{N\ge n}\exp(-(u-u')N)$ for large $n$.
+It follows that the packing rate is at most $H_*$.
+
+For $0\le u<H_*$ let $O\subset\bigcup_i Z_i$ be any countable
+cover. The open subset $O$ of the compact metric space $K$ is
+a Baire space. Thus the closure in $O$ of some $Z_i\cap O$
+contains a nonempty relatively open subset $W$ of $K$. Each
+observation cylinder meeting $W$ also meets $Z_i\cap O$ by
+openness. Choose $u'$ strictly between $u$ and $H_*$. At
+arbitrarily large common orders $N$, there are at least
+$\exp(u'N)$ such mutually disjoint cylinders by the first
+paragraph applied to $W$. Their total cost tends to infinity,
+so $P_{s,r}^u(Z_i)=\infty$. This proves the packing lower bound.
+
+For a requested clock, fix $y\in K$. Every $x\in K$ has
+arbitrarily large orders $N$ with at most $\delta N$ of the
+length-$r$ observed words different from those of $y$. For
+$x\ne y$ use pair agreement and the upper bound $b(N)\le N$.
+Take $0<\delta<1/2$. The list of observed words determines the
+observation cylinder, even with overlaps. By the mask count in
+Appendix~\ref{lower} the number of eligible cylinders at order
+$N$ is at most
+\[
+                   \exp(N[H(\delta)+\delta r\log a]).
+\]
+For every $u>0$ choose $\delta$ making the bracket less than $u$.
+All these cylinders of orders $N\ge n$ cover $K$ with cost
+bounded by the tail of a convergent geometric series. This gives
+Bowen rate zero at each scale. Taking the limit in $r$ proves
+Corollary~\ref{rates}.
+
+\newsec{Finite checks}\label{software}
+These calculations test the constructions on finite examples.
+No limit assertion uses numerical evidence.
+
+\head{Calendars and covers.}
+The program \texttt{gauges.py} lists all 1,430 nondecreasing
+budgets on $0,\ldots,7$ with $b(n)\le n$. For each of four dyadic
+factors it compares the backward recursion for $G_c$ with the
+pointwise minimum of all feasible counting functions on this
+horizon. It also checks 45,558 instances of the estimate for the
+union with a failure set in Lemma~\ref{onefailure}.
+
+The program \texttt{cover.py} checks 4,613 memberships in product
+covers at the finest resolution used. It performs 92,928 integer
+comparisons for the budget hitting times and evaluates the two
+complementary counts in Figure~\ref{fig-alt} without allocating
+one entry per calendar index.
+
+\head{Dictionaries.}
+The program \texttt{capacity.py} checks 426 assignments on 142
+primitive binary matrices of sizes two and three with positive
+entropy. For graphs with at most six vertices, 1,040 direct
+tests follow simultaneous sets of occupied vertices and check
+for an indefinitely viable configuration. The program
+\texttt{reset.py} checks 217 dictionaries with 49,777 words in
+total, including 166 comparisons with the assignment calculation.
+
+\head{Additional checks.}
+The program \texttt{circuits.py} checks (6) by assignments at
+609 lengths on 105 graphs, including 252 cases with $L\le m$
+and 105 cases with $m=n$. The checks examine 23,849 words.
+The program also verifies $P_X(1)$ separately on every graph.
+The program \texttt{short.py} constructs 1,440 collections on 286
+lists of lengths. It checks 38,485 windows and compares 1,260
+instances with assignments. The number 13 in Appendix~\ref{twocircuit}
+also has an assignment with a dual certificate.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+$(m,n,q)$ & $L=2$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$(2,3,2)$ & 8&8&12&24&28&48&76&104\\
+$(3,7,2)$ & 17&17&17&23&23&23&29&57\\
+$(1,5,3)$ &16&19&22&25&28&76&133&199\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the first eight capacities after length one for three
+different gaps between circuit lengths. The first row includes
+Figure~\ref{fig-bouquet}. The next calculation avoids constructing
+graphs of words.
+
+\subpage{Counting a closed walk in two ways}\label{rooted}
+Write $p_t=\Tr(A^t)$ for $t\ge1$ for the graph of (6). In the
+recurrence below set $p_j=0$ for $j\le0$. The determinant expansion
+uses vertex-disjoint cycles. Since all the cycles intersect, it gives
+$\det(I-zA)=1-z^m-qz^n$. Formal logarithmic differentiation yields
+\[
+  \sum_{t\ge1}p_tz^t=-z\frac{d}{dz}\log\det(I-zA)
+                    =\frac{m z^m+nqz^n}{1-z^m-qz^n} .
+\]
+Hence
+\[
+         p_t=p_{t-m}+q p_{t-n}+m\ind_{t=m}+nq\ind_{t=n}.
+\]
+To check this separately, count closed walks of length $t$ with
+one marked visit to the shared vertex. Suppose $a$ traversals use
+the distinguished circuit and $b$ use the other circuits.
+There are $a+b$ visits in the $t$ cyclic positions. For a given
+mark, the ordered list of traversals can be specified in
+$\binom{a+b}{b}q^b$ ways. The mark can occupy any of $t$ positions,
+so counting based walks with the mark forgotten gives
+\[
+             p_t=\sum_{\substack{a,b\ge0\\ma+nb=t}}
+                  \frac{t}{a+b}\binom{a+b}{b}q^b .
+\]
+The mark is an index, so this argument includes every walk of
+smaller period with its correct multiplicity.
+
+\begin{center}
+\begin{tikzpicture}[txt,x=.87cm,y=.8cm]
+\foreach \i in {0,...,10}{
+ \pgfmathtruncatemacro{\t}{mod(\i,10)}
+ \node[below] at (\i,-.19){$\t$};}
+\foreach \s/\t/\c in {0/2/mint,2/5/sky,5/7/mint,7/10/peach}{
+\draw[fill=\c,draw=navy] (\s,.12) rectangle (\t,.85);}
+\foreach \i/\j in {1/{2},3.5/{3_1},6/{2},8.5/{3_2}}{
+\node at (\i,.49){$\j$};}
+\foreach \p in {0,2,5,7}{\fill[navy] (\p,.08) circle(2.5pt);}
+\draw[flow,rust] (5,1.78) node[above]{mark} -- (5,1);
+\end{tikzpicture}
+\end{center}
+\figline{fig-walk}{A walk of length ten with four positions at
+which to mark a visit. The right endpoint repeats the initial
+index. Subscripts distinguish the two long circuits.}
+
+The two formulas agree for 99,840 choices of $(m,n,q,t)$ with
+$2\le n\le14$, $1\le m\le n$, $q\in\{1,2,3,8,11\}$ and
+$1\le t\le192$ in \texttt{circuits.py}.
+
+\clearpage
+\section*{Open problems}
+The following questions concern specific limits of the proofs.
+They do not assume that the candidate criteria are sufficient.
+
+\head{1. Local increases in the error bound.}
+For arbitrary $e_t\to0$, which functional of the sequence controls
+the cost at order $k$? Even in a full shift, the counting argument
+of Appendix~\ref{copies} first sees an average over a block, while
+a single inserted path uses the smallest allowance on its interval.
+One would have to decide which positions can safely be left
+unchanged within a successful block.
+
+\head{2. The least lookahead.}
+On which primitive graphs can one take $q_X=0$ in
+Section~\ref{why} for every divergent test? A bridge back to
+the source uses a future endpoint. The argument supplies a
+uniform upper bound but does not decide whether the return can
+be chosen from the observed past.
+
+\head{3. One sparse clock.}
+For a fixed clock $s$ with large, irregular gaps, what is the
+optimal separation length under a sublinear budget? The test
+on sequences in \cite{LO} motivates keeping the clock fixed.
+In Appendix~\ref{dict} compactness gives a path separating at
+every time only when there are long runs of consecutive calendar
+times. For a sparse clock even the gaps between short runs can
+affect compatibility.
+
+\head{4. Counting cycles for a fixed graph.}
+For every primitive zero-one matrix, is the generating series
+$\sum_{L\ge1}P_X(L)z^L$ rational? The assignment algorithm
+gives any one coefficient. The commuting selector gives a
+recurrence for the family (6). A general assignment lives on a
+graph growing with $L$, so its successive optima need not be
+related by the argument here.
+
+\head{5. Other sources.}
+Which mixing synchronized shifts admit the equivalence of
+Theorem~\ref{main} with a fully supported measure of maximal
+entropy in item 3? The argument uses two uniform properties,
+the sparse Hamming ball bound for the law \cite{Parry} and
+bounded bridges between every pair of allowed states. A
+synchronizing word by itself gives neither estimate in this proof.
+
+\clearpage
+\section*{Notation}
+\small
+\setlength\LTleft{\fill}\setlength\LTright{\fill}
+\begin{longtable}{@{}p{.235\linewidth}p{.60\linewidth}r@{}}
+\toprule
+Symbol & Meaning & Defined\\
+\midrule
+\endhead
+$X,\Xbar,\sh,h$ & One-sided shift, two-sided extension, shift map, entropy & \S\ref{tests}\\
+$\calA,\LL_L,\theta$ & Alphabet, legal words, metric parameter & \S\ref{tests}\\
+$s,s_0$ & Clock and ordinary clock & \S\ref{tests}\\
+$b,D(N)$ & Budget and number of failures through observation $N$ & \S\ref{tests}\\
+$r,L$ & Agreement scale and separation length & \S\ref{tests}\\
+$e_t,\fair,\nu$ & Error allowance, coin space, fair product law & \S\ref{result}\\
+$F,U,K$ & Embedding, target neighborhood, compact image & \S\ref{result}\\
+$A_b,T_j,\cost_k$ & Hitting function, thresholds and series for order $k$ & \S\ref{result}\\
+$c_X(l)$ & Least length separating $l$ paths at all times & \S\ref{result}\\
+$X',Y$ & Coupled source and output & \S\ref{result}\\
+$I_j,q_X$ & Block of observation indices and lookahead bound & \S\ref{why}\\
+$g,S,i_S$ & Lower count gauge, retained indices and enumeration & \S\ref{univ}\\
+$P_X(L),G_L$ & Separation capacity and graph of length-$L$ words & \S\ref{length}\\
+$m$ & Memory bound, also a circuit length locally in (6) & \S\ref{length}\\
+$A,C$ & Adjacency matrix and selector & \S\ref{bouquet}\\
+$m,n,q$ & Two circuit lengths and the number of other circuits & \S\ref{bouquet}\\
+$d_i,I,J,M$ & Circuit lengths, index sets and largest length in $I$ & App.~\ref{twocircuit}\\
+$a_X(D),\Delta A$ & Avoidance length and set of positive differences & \S\ref{inv}\\
+$B_X(l)$ & Worst length for $l$ offsets & \S\ref{inv}\\
+$O,E,d_H$ & Relatively open piece, finite coordinate set and distance & \S\ref{information}\\
+$\PP_E,Z_E$ & Pattern set and weighted pattern sum & \S\ref{information}\\
+$E_{N,r},\ub_{s,r}$ & Observed coordinates and upper capacity rate & \S\ref{entropy}\\
+$P_{s,r}^u$ & Limit of disjoint packing sums at exponent $u$ & \S\ref{entropy}\\
+$\mu,a,H$ & Parry law, alphabet size and binary entropy & App.~\ref{lower}\\
+$q,A,B$ & Bridge size and interval endpoints & App.~\ref{upper}\\
+$p,d$ & Number of distinct labels and cylinder depth & App.~\ref{boxes}\\
+$G_c,f_c$ & Least feasible count and induced budget & App.~\ref{appmin}\\
+$w$ & Minimum of two budgets & App.~\ref{minproof}\\
+$\ph$ & Trailing length away from the chosen vertex & App.~\ref{appreset}\\
+$p_t$ & Trace of the $t$-th power in the bouquet example & App.~\ref{rooted}\\
+$R_n$ & Uniform radius for pattern approximation & App.~\ref{appinfo}\\
+\bottomrule
+\end{longtable}
+\normalsize
+\par\medskip
+Indices of observation lists start at one. Coordinates of one-sided
+points start at zero. A word on $[a,b)$ uses $a,\ldots,b-1$.
+Symbols such as $r$ for a selected vertex in (6) and $q$ for the
+number of long circuits are local to that calculation.
+
+\clearpage
+\section*{Data and software availability}
+All examples are specified in the text. The
+\href{https://github.com/yspennstate/tracking-costs-distributional-chaos}{preprint repository}
+includes the source, finite checks, expected outputs and proof audit.
+The Python programs use the standard library and run offline.
+The README gives the reproduction commands.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.65\linewidth}@{}}
+\toprule
+File & Main calculation\\
+\midrule
+\texttt{gauges.py} & Minimal counts and the inverse hitting functions\\
+\texttt{cover.py} & Cylinder covers, error budgets and alternating counts\\
+\texttt{capacity.py} & Assignments, dual bounds and simultaneous paths\\
+\texttt{reset.py} & Balanced dictionaries and trailing-length weights\\
+\texttt{circuits.py} & Circuit formulas and independent trace counts\\
+\texttt{short.py} & Arbitrary lists of circuits at short lengths\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Affiliation}
+Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem,
+Jerusalem, Israel. The research is in partnership with Axia through the
+BRAG Research Partnership.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research
+Council (ERC) under the European Union's Horizon Europe research and
+innovation program (grant agreement No.~101041711). It was also supported
+by the Simons Foundation as part of the Collaboration on the Mathematical
+and Scientific Foundations of Deep Learning, by Heights Labs, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19
+and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership.
+Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has
+a management role at Convex Nexus Capital. These entities are included
+in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex using GPT-6 developed the arguments, wrote this draft and
+the programs, and conducted the finite checks in December 2026 as part
+of the author's Math Brain project.
+The checks do not constitute peer review or formal verification.
+The author is responsible for the claims and the decision to distribute
+the preprint.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{FH}
+D.-J.~Feng and W.~Huang,
+\emph{Variational principles for topological entropies of subsets}.
+\href{https://arxiv.org/abs/1012.1103}{arXiv:1012.1103}.
+
+\bibitem{FOW}
+M.~Fory\'s, P.~Oprocha and P.~Wilczy\'nski,
+\emph{Factor maps and invariant distributional chaos},
+J. Differential Equations \textbf{256} (2014), 475--502.
+\href{https://arxiv.org/abs/1209.2170}{arXiv:1209.2170}.
+
+\bibitem{LO}
+J.~Li and P.~Oprocha,
+\emph{On $n$-scrambled tuples and distributional chaos in a sequence},
+J. Difference Equ. Appl. \textbf{19} (2013), 927--941.
+\href{https://arxiv.org/abs/1205.6859}{arXiv:1205.6859}.
+
+\bibitem{Parry}
+W.~Parry,
+\emph{Intrinsic Markov chains},
+Trans. Amer. Math. Soc. \textbf{112} (1964), 55--66.
+\href{https://doi.org/10.2307/1994009}{doi:10.2307/1994009}.
+
+\bibitem{windows}
+Y.~Shmalo,
+\emph{Distinct windows at prescribed distances},
+Preprint, December 2026.
+\href{https://github.com/yspennstate/distinct-windows-prescribed-distances/blob/main/windows.pdf}{Preprint PDF}.
+\end{thebibliography}
+
+\bigskip
+\noindent\textbf{Dependence on companion work.}
+Only the length estimate and the general existence of witnesses
+for arbitrary finite sets of distances in Section~\ref{inv} use
+\cite{windows}. All tracking, thinning, assignment and complexity
+results for distinct base points are independent of that preprint.
+For the invariant construction at a given order it suffices to
+supply witnesses at that order with a common finite upper bound
+on their lengths.
+\end{document}

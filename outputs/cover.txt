@@ -1,0 +1,18 @@
+dimension, boxes, finest depth 1 1 0
+dimension, boxes, finest depth 2 4 1
+dimension, boxes, finest depth 3 463 3
+dimension, boxes, finest depth 4 3871 3
+unique memberships 4613
+inverse comparisons 92928
+epoch, first, second, minimum
+0 1 0 0
+1 0 2 1
+2 4 0 1
+3 0 8 1
+4 16 0 1
+5 0 32 1
+6 64 0 1
+7 0 128 1
+8 256 0 1
+9 0 512 1
+10 1024 0 1
