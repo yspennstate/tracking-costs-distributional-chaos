@@ -1,20 +1,34 @@
-# The cost of tracking in\\distributionally chaotic sets
+# The cost of tracking in distributionally chaotic sets
 
-**Yitzchak Shmalo · second edition, 19 December 2026**
+Suppose a copying rule uses independent coin tosses and the probability
+of a wrong letter at time $t$ must be at most
+$e_t=(1+\log(t+1))^{-2/5}$. Can two distinct copies agree on nearly all
+windows along some prefixes and separate on nearly all windows along
+others? What if the rule must also work for triples?
 
-[Read the paper](tracking.pdf) · [LaTeX source](tracking.tex) · [Notation map](tracking.notation.json) · [First edition](../../tracking.pdf)
+[Read the paper](tracking.pdf) · [LaTeX source](tracking.tex) · [Notation map](tracking.notation.json) · [Zenodo](https://doi.org/10.5281/zenodo.25423850)
 
-## Abstract
+## A threshold between two and three
 
-How accurately can one copy an arbitrary symbolic sequence if every tuple of distinct outputs must alternate between agreement and separation on sets of upper density one? For a mixing shift of finite type and a nonincreasing error bound $e_t\to0$, the exact test at order $k$ in ordinary time is divergence of $\sum_j e_{2^j-1}^k$. Necessity needs only a coupling with the Parry measure and agreement at scale one. Sufficiency gives a Lipschitz embedding with bounded lookahead and a bound conditional on every input. We allow a budget for missed observations and arbitrary subsequences subject to a lower counting bound. The price of imposing both conditions is determined by their pointwise minimum. We compute optimal separation lengths using directed cycles and obtain explicit formulas for bouquets of circuits. The constructed sets have zero Bowen entropy along the prescribed times and full local complexity on arbitrary finite sets of coordinates.
+In a mixing shift of finite type with positive entropy, when every time
+is observed, the criterion for all groups of sizes two through $k$ tests
+the sum of $(e_{2^j-1})^k$ over $j\ge 0$. The sum must diverge.
+For this example the terms are
 
-## This edition
+$$
+(1+j\log 2)^{-2k/5}.
+$$
 
-The mathematics is that of the first edition. The paper is set in the traditional style, ends with a table of
-notation linked to the sections and definitions, prints the full affiliation on the first page, and cites the
-Math Brain paper by its DOI (10.5281/zenodo.24156239).
+At $k=2$ the exponent is $-4/5$ and the sum diverges. At $k=3$ it is
+$-6/5$ and the sum converges. A single rule can meet the requirement
+for every pair, but no such rule can also meet it for every triple.
 
-## Reproduction
+Sections 2 and 3 prove the two directions. Section 4 asks how the answer
+changes when observations can be missed. Sections 5 and 6 study how long
+a window must be to detect separation.
 
-Run `pdflatex tracking.tex` three times. Only standard LaTeX packages are used. The programs and recorded outputs in
-the repository root reproduce the finite checks; the main README gives the commands.
+## Checking the examples
+
+The [guide to the programs](../../README.md) matches each calculation to
+its source and saved output. To build the paper, run
+`pdflatex -no-shell-escape tracking.tex` three times in this directory.
