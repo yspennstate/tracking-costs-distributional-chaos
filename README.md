@@ -2,10 +2,9 @@
 
 **Yitzchak Shmalo · December 2026**
 
-[Read the preprint](tracking.pdf) · [TeX source](tracking.tex) · [Proof audit](AUDIT.md) · [Checksums](SHA256SUMS)
+[Read the preprint](editions/v2/tracking.pdf) · [TeX source](editions/v2/tracking.tex) · [Proof audit](AUDIT.md) · [Checksums](SHA256SUMS)
 
-[Second edition, 19 December 2026](editions/v2/tracking.pdf) · [its source](editions/v2/tracking.tex) · [about this edition](editions/v2/README.md)
-
+First edition: [PDF](tracking.pdf) · [source](tracking.tex)
 
 ## What can an orbit copy?
 
