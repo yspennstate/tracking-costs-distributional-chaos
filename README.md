@@ -4,6 +4,8 @@
 
 [Read the preprint](tracking.pdf) · [TeX source](tracking.tex) · [Proof audit](AUDIT.md) · [Checksums](SHA256SUMS)
 
+[Second edition, 19 December 2026](editions/v2/tracking.pdf) · [its source](editions/v2/tracking.tex) · [about this edition](editions/v2/README.md)
+
 
 ## What can an orbit copy?
 

@@ -1,0 +1,912 @@
+{
+  "labels": {
+    "alternate": [
+      "4.2",
+      "7",
+      "subsection.4.2"
+    ],
+    "appcap": [
+      "E",
+      "23",
+      "appendix.E"
+    ],
+    "appentropy": [
+      "I",
+      "31",
+      "appendix.I"
+    ],
+    "appinfo": [
+      "H",
+      "30",
+      "appendix.H"
+    ],
+    "appinv": [
+      "G",
+      "28",
+      "appendix.G"
+    ],
+    "appmin": [
+      "C",
+      "20",
+      "appendix.C"
+    ],
+    "appreset": [
+      "F",
+      "25",
+      "appendix.F"
+    ],
+    "bouquet": [
+      "5.1",
+      "9",
+      "subsection.5.1"
+    ],
+    "boxes": [
+      "B.1",
+      "17",
+      "subsection.B.1"
+    ],
+    "circuits": [
+      "F.1",
+      "26",
+      "subsection.F.1"
+    ],
+    "conclusion": [
+      "B.3",
+      "19",
+      "subsection.B.3"
+    ],
+    "contrast": [
+      "4.1",
+      "6",
+      "subsection.4.1"
+    ],
+    "copies": [
+      "A.1",
+      "15",
+      "subsection.A.1"
+    ],
+    "dict": [
+      "E.1",
+      "24",
+      "subsection.E.1"
+    ],
+    "entropy": [
+      "7.1",
+      "12",
+      "subsection.7.1"
+    ],
+    "examples-proof": [
+      "D",
+      "22",
+      "appendix.D"
+    ],
+    "information": [
+      "7",
+      "11",
+      "section.7"
+    ],
+    "intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "inv": [
+      "6",
+      "10",
+      "section.6"
+    ],
+    "length": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "lower": [
+      "A",
+      "14",
+      "appendix.A"
+    ],
+    "minproof": [
+      "C.1",
+      "21",
+      "subsection.C.1"
+    ],
+    "nt:tr1019": [
+      "B.3",
+      "19",
+      "section*.98"
+    ],
+    "nt:tr1029": [
+      "C",
+      "20",
+      "section*.99"
+    ],
+    "nt:tr1031": [
+      "C",
+      "20",
+      "section*.100"
+    ],
+    "nt:tr1046": [
+      "C",
+      "20",
+      "section*.101"
+    ],
+    "nt:tr1074": [
+      "C.1",
+      "21",
+      "section*.103"
+    ],
+    "nt:tr1075": [
+      "C.1",
+      "21",
+      "section*.104"
+    ],
+    "nt:tr1082": [
+      "C.1",
+      "21",
+      "section*.105"
+    ],
+    "nt:tr1083": [
+      "C.1",
+      "21",
+      "section*.106"
+    ],
+    "nt:tr1094": [
+      "C.1",
+      "21",
+      "section*.107"
+    ],
+    "nt:tr1122": [
+      "D",
+      "22",
+      "section*.108"
+    ],
+    "nt:tr1143": [
+      "D",
+      "22",
+      "section*.109"
+    ],
+    "nt:tr1147": [
+      "D",
+      "22",
+      "section*.110"
+    ],
+    "nt:tr1165": [
+      "E",
+      "23",
+      "section*.111"
+    ],
+    "nt:tr1167": [
+      "E",
+      "23",
+      "section*.112"
+    ],
+    "nt:tr1173": [
+      "E",
+      "23",
+      "section*.113"
+    ],
+    "nt:tr1191": [
+      "E",
+      "23",
+      "section*.114"
+    ],
+    "nt:tr1200": [
+      "E",
+      "23",
+      "section*.115"
+    ],
+    "nt:tr1246": [
+      "13",
+      "24",
+      "section*.116"
+    ],
+    "nt:tr1250": [
+      "F",
+      "25",
+      "section*.117"
+    ],
+    "nt:tr1253": [
+      "F",
+      "25",
+      "section*.118"
+    ],
+    "nt:tr1258": [
+      "F",
+      "25",
+      "section*.119"
+    ],
+    "nt:tr1259": [
+      "F",
+      "25",
+      "section*.120"
+    ],
+    "nt:tr1260": [
+      "F",
+      "25",
+      "section*.121"
+    ],
+    "nt:tr1298": [
+      "F.1",
+      "26",
+      "section*.122"
+    ],
+    "nt:tr1320": [
+      "F.1",
+      "26",
+      "section*.123"
+    ],
+    "nt:tr133": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "nt:tr1340": [
+      "F.2",
+      "27",
+      "section*.124"
+    ],
+    "nt:tr1342": [
+      "F.2",
+      "27",
+      "section*.125"
+    ],
+    "nt:tr1372": [
+      "F.2",
+      "27",
+      "section*.127"
+    ],
+    "nt:tr1398": [
+      "G",
+      "28",
+      "section*.128"
+    ],
+    "nt:tr1405": [
+      "G",
+      "28",
+      "section*.129"
+    ],
+    "nt:tr1434": [
+      "G.1",
+      "29",
+      "section*.130"
+    ],
+    "nt:tr1436": [
+      "G.1",
+      "29",
+      "section*.131"
+    ],
+    "nt:tr1440": [
+      "G.1",
+      "29",
+      "section*.132"
+    ],
+    "nt:tr147": [
+      "1",
+      "1",
+      "section*.2"
+    ],
+    "nt:tr1479": [
+      "H",
+      "30",
+      "section*.133"
+    ],
+    "nt:tr1480": [
+      "H",
+      "30",
+      "section*.134"
+    ],
+    "nt:tr1487": [
+      "H",
+      "30",
+      "section*.135"
+    ],
+    "nt:tr1489": [
+      "H",
+      "30",
+      "section*.136"
+    ],
+    "nt:tr1497": [
+      "H",
+      "30",
+      "section*.137"
+    ],
+    "nt:tr1502": [
+      "H",
+      "30",
+      "section*.138"
+    ],
+    "nt:tr1520": [
+      "I",
+      "31",
+      "section*.139"
+    ],
+    "nt:tr1524": [
+      "I",
+      "31",
+      "section*.140"
+    ],
+    "nt:tr1530": [
+      "I",
+      "31",
+      "section*.141"
+    ],
+    "nt:tr154": [
+      "2",
+      "2",
+      "section*.3"
+    ],
+    "nt:tr1541": [
+      "I",
+      "31",
+      "section*.142"
+    ],
+    "nt:tr155": [
+      "2",
+      "2",
+      "section*.4"
+    ],
+    "nt:tr156": [
+      "2",
+      "2",
+      "section*.5"
+    ],
+    "nt:tr157": [
+      "2",
+      "2",
+      "section*.6"
+    ],
+    "nt:tr158": [
+      "2",
+      "2",
+      "section*.7"
+    ],
+    "nt:tr159": [
+      "2",
+      "2",
+      "section*.8"
+    ],
+    "nt:tr160": [
+      "2",
+      "2",
+      "section*.9"
+    ],
+    "nt:tr1613": [
+      "J.1",
+      "33",
+      "section*.143"
+    ],
+    "nt:tr1614": [
+      "J.1",
+      "33",
+      "section*.144"
+    ],
+    "nt:tr1615": [
+      "J.1",
+      "33",
+      "section*.145"
+    ],
+    "nt:tr162": [
+      "2",
+      "2",
+      "section*.10"
+    ],
+    "nt:tr1621": [
+      "J.1",
+      "33",
+      "section*.146"
+    ],
+    "nt:tr1626": [
+      "J.1",
+      "33",
+      "section*.147"
+    ],
+    "nt:tr163": [
+      "2",
+      "2",
+      "section*.11"
+    ],
+    "nt:tr1630": [
+      "J.1",
+      "33",
+      "section*.148"
+    ],
+    "nt:tr165": [
+      "2",
+      "2",
+      "section*.12"
+    ],
+    "nt:tr170": [
+      "2",
+      "2",
+      "section*.14"
+    ],
+    "nt:tr190": [
+      "1",
+      "2",
+      "section*.15"
+    ],
+    "nt:tr194": [
+      "1",
+      "2",
+      "section*.16"
+    ],
+    "nt:tr195": [
+      "1",
+      "2",
+      "section*.17"
+    ],
+    "nt:tr204": [
+      "3",
+      "3",
+      "section*.18"
+    ],
+    "nt:tr205": [
+      "3",
+      "3",
+      "section*.19"
+    ],
+    "nt:tr206": [
+      "3",
+      "3",
+      "section*.20"
+    ],
+    "nt:tr211": [
+      "3",
+      "3",
+      "section*.22"
+    ],
+    "nt:tr214": [
+      "3",
+      "3",
+      "section*.23"
+    ],
+    "nt:tr219": [
+      "3",
+      "3",
+      "section*.24"
+    ],
+    "nt:tr223": [
+      "3",
+      "3",
+      "section*.26"
+    ],
+    "nt:tr228": [
+      "3.1",
+      "3",
+      "section*.27"
+    ],
+    "nt:tr233": [
+      "2",
+      "3",
+      "section*.28"
+    ],
+    "nt:tr237": [
+      "3",
+      "3",
+      "section*.29"
+    ],
+    "nt:tr238": [
+      "3",
+      "3",
+      "section*.30"
+    ],
+    "nt:tr255": [
+      "3.1",
+      "4",
+      "section*.31"
+    ],
+    "nt:tr299": [
+      "2",
+      "4",
+      "section*.32"
+    ],
+    "nt:tr307": [
+      "4",
+      "5",
+      "section*.33"
+    ],
+    "nt:tr308": [
+      "4",
+      "5",
+      "section*.34"
+    ],
+    "nt:tr309": [
+      "4",
+      "5",
+      "section*.35"
+    ],
+    "nt:tr315": [
+      "4",
+      "5",
+      "section*.37"
+    ],
+    "nt:tr319": [
+      "4.1",
+      "5",
+      "section*.38"
+    ],
+    "nt:tr355": [
+      "3",
+      "5",
+      "section*.40"
+    ],
+    "nt:tr376": [
+      "4.1",
+      "6",
+      "section*.41"
+    ],
+    "nt:tr414": [
+      "4.2",
+      "7",
+      "section*.42"
+    ],
+    "nt:tr418": [
+      "4.2",
+      "7",
+      "section*.43"
+    ],
+    "nt:tr457": [
+      "5",
+      "8",
+      "section*.44"
+    ],
+    "nt:tr459": [
+      "5",
+      "8",
+      "section*.45"
+    ],
+    "nt:tr461": [
+      "5",
+      "8",
+      "section*.46"
+    ],
+    "nt:tr465": [
+      "5.1",
+      "8",
+      "section*.47"
+    ],
+    "nt:tr469": [
+      "5.1",
+      "8",
+      "section*.48"
+    ],
+    "nt:tr510": [
+      "6",
+      "8",
+      "section*.49"
+    ],
+    "nt:tr515": [
+      "5.1",
+      "9",
+      "section*.50"
+    ],
+    "nt:tr518": [
+      "5.1",
+      "9",
+      "section*.51"
+    ],
+    "nt:tr519": [
+      "5.1",
+      "9",
+      "section*.52"
+    ],
+    "nt:tr524": [
+      "5.2",
+      "9",
+      "section*.53"
+    ],
+    "nt:tr525": [
+      "5.2",
+      "9",
+      "section*.54"
+    ],
+    "nt:tr527": [
+      "5.2",
+      "9",
+      "section*.55"
+    ],
+    "nt:tr531": [
+      "5.2",
+      "9",
+      "section*.56"
+    ],
+    "nt:tr564": [
+      "7",
+      "9",
+      "section*.58"
+    ],
+    "nt:tr569": [
+      "6",
+      "10",
+      "section*.59"
+    ],
+    "nt:tr570": [
+      "6",
+      "10",
+      "section*.60"
+    ],
+    "nt:tr574": [
+      "6",
+      "10",
+      "section*.61"
+    ],
+    "nt:tr579": [
+      "6",
+      "10",
+      "section*.62"
+    ],
+    "nt:tr584": [
+      "6.1",
+      "10",
+      "section*.63"
+    ],
+    "nt:tr618": [
+      "7",
+      "11",
+      "section*.64"
+    ],
+    "nt:tr619": [
+      "7",
+      "11",
+      "section*.65"
+    ],
+    "nt:tr620": [
+      "7",
+      "11",
+      "section*.66"
+    ],
+    "nt:tr622": [
+      "7",
+      "11",
+      "section*.67"
+    ],
+    "nt:tr628": [
+      "7.1",
+      "11",
+      "section*.68"
+    ],
+    "nt:tr634": [
+      "7.1",
+      "11",
+      "section*.70"
+    ],
+    "nt:tr672": [
+      "7.1",
+      "12",
+      "section*.71"
+    ],
+    "nt:tr677": [
+      "7.1",
+      "12",
+      "section*.72"
+    ],
+    "nt:tr678": [
+      "7.1",
+      "12",
+      "section*.73"
+    ],
+    "nt:tr682": [
+      "7.1",
+      "12",
+      "section*.74"
+    ],
+    "nt:tr687": [
+      "7.1",
+      "12",
+      "section*.75"
+    ],
+    "nt:tr761": [
+      "A",
+      "14",
+      "section*.76"
+    ],
+    "nt:tr762": [
+      "A",
+      "14",
+      "section*.77"
+    ],
+    "nt:tr763": [
+      "A",
+      "14",
+      "section*.78"
+    ],
+    "nt:tr777": [
+      "A.1",
+      "14",
+      "section*.79"
+    ],
+    "nt:tr788": [
+      "A",
+      "14",
+      "section*.80"
+    ],
+    "nt:tr808": [
+      "A.1",
+      "15",
+      "section*.81"
+    ],
+    "nt:tr810": [
+      "A.1",
+      "15",
+      "section*.82"
+    ],
+    "nt:tr813": [
+      "A.1",
+      "15",
+      "section*.83"
+    ],
+    "nt:tr852": [
+      "B",
+      "16",
+      "section*.84"
+    ],
+    "nt:tr862": [
+      "B",
+      "16",
+      "section*.85"
+    ],
+    "nt:tr864": [
+      "B",
+      "16",
+      "section*.86"
+    ],
+    "nt:tr899": [
+      "B.1",
+      "17",
+      "section*.87"
+    ],
+    "nt:tr900": [
+      "B.1",
+      "17",
+      "section*.88"
+    ],
+    "nt:tr910": [
+      "B.1",
+      "17",
+      "section*.89"
+    ],
+    "nt:tr912": [
+      "B.1",
+      "17",
+      "section*.90"
+    ],
+    "nt:tr921": [
+      "B.1",
+      "17",
+      "section*.91"
+    ],
+    "nt:tr922": [
+      "B.1",
+      "17",
+      "section*.92"
+    ],
+    "nt:tr944": [
+      "B.2",
+      "18",
+      "section*.93"
+    ],
+    "nt:tr948": [
+      "B.2",
+      "18",
+      "section*.94"
+    ],
+    "nt:tr950": [
+      "B.2",
+      "18",
+      "section*.95"
+    ],
+    "nt:tr976": [
+      "12",
+      "18",
+      "section*.96"
+    ],
+    "nt:tr987": [
+      "B.3",
+      "19",
+      "section*.97"
+    ],
+    "repeat": [
+      "G.1",
+      "29",
+      "subsection.G.1"
+    ],
+    "result": [
+      "3",
+      "3",
+      "section.3"
+    ],
+    "rooted": [
+      "J.1",
+      "33",
+      "subsection.J.1"
+    ],
+    "tasks": [
+      "B.2",
+      "18",
+      "subsection.B.2"
+    ],
+    "tests": [
+      "2",
+      "2",
+      "section.2"
+    ],
+    "twocircuit": [
+      "F.2",
+      "27",
+      "subsection.F.2"
+    ],
+    "univ": [
+      "4",
+      "5",
+      "section.4"
+    ],
+    "upper": [
+      "B",
+      "16",
+      "appendix.B"
+    ],
+    "why": [
+      "3.1",
+      "4",
+      "subsection.3.1"
+    ]
+  },
+  "pdf": "179bac3a069519158052388f7d683430cc04b699e535218d596ff4f2b8374f59",
+  "review": {
+    "items": {
+      "70:A^{L-1}": {
+        "reason": "The power of the adjacency matrix counts walks of length one less than the window size.",
+        "row": 56
+      },
+      "70:N_{j+1}": {
+        "reason": "This is the right endpoint of an alternating assignment interval, obtained by incrementing the index.",
+        "row": 48
+      },
+      "70:T_{j+1}": {
+        "reason": "The next endpoint follows by doubling the current budget argument and taking its first hitting time.",
+        "row": 29
+      },
+      "70:T_{j+r}": {
+        "reason": "Here the endpoint index advances by the stride set by the current construction stage.",
+        "row": 29
+      },
+      "70:T_{j-1}": {
+        "reason": "The preceding endpoint in the same threshold sequence occurs in the half-threshold comparison.",
+        "row": 29
+      },
+      "70:\\figline": {
+        "reason": "This macro typesets the figure caption and attaches a label. Readers see only the caption and its figure number.",
+        "row": 0
+      },
+      "70:\\tau^{-1}": {
+        "reason": "This is the reciprocal of the positive mass of the coin cylinder when restricting the error estimate to that cylinder.",
+        "row": 154
+      },
+      "70:d_j": {
+        "reason": "The second sum in equation (9) uses the lengths of the circuits indexed by the longer group.",
+        "row": 142
+      },
+      "70:q^b": {
+        "reason": "For each of the other circuit traversals there are exactly q choices, giving the power in the count.",
+        "row": 62
+      },
+      "70:target-row-13@nt:tr160": {
+        "reason": "The sentence giving the natural base for all unmarked logarithms spells the convention out in words.",
+        "row": 13
+      },
+      "70:z^m": {
+        "reason": "The shorter circuit contributes the monomial of its length in the determinant polynomial.",
+        "row": 166
+      },
+      "70:z^n": {
+        "reason": "The class of equally long other circuits contributes a monomial of their common length multiplied by their number.",
+        "row": 166
+      }
+    },
+    "rebound_by": "claude-1a982387: Math Brain citation, availability and declaration edits only; notation rows unchanged",
+    "rebound_from": "466ba01934a161d33f7047f5514351f44f9f633c1363fb9c4ea49965dc237227",
+    "source": "80bff59e7a556f7fe3522b4d5f51c99e6df0dbfb2237f782492e83b66bd41da7"
+  },
+  "source": "80bff59e7a556f7fe3522b4d5f51c99e6df0dbfb2237f782492e83b66bd41da7",
+  "version": "1.0"
+}
